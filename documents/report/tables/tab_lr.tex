@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Learning-rate selection on the validation set. Head-only runs with $10^{-3}$ and $3\times10^{-3}$ stopped early (16 and 10 epochs). The LoRA search used 25\% of the training data for 6 epochs.}
+\label{tab:lr}
+\footnotesize
+\begin{tabular}{llc}
+\toprule
+Model & Learning rate & Best val MAE \\
+\midrule
+Head-only & $3\times10^{-5}$ & 8.63 \\
+Head-only & $10^{-4}$ & 8.18 \\
+Head-only & $10^{-3}$ & 8.48 \\
+Head-only & $3\times10^{-3}$ & 10.31 \\
+\midrule
+Full fine-tuning & $10^{-4}$ & 4.21 \\
+Full fine-tuning & $2\times10^{-4}$ & 4.23 \\
+\midrule
+LoRA C (25\% data) & $5\times10^{-4}$ & 7.80 \\
+LoRA C (25\% data) & $10^{-3}$ & 7.20 \\
+LoRA C (25\% data) & $2\times10^{-3}$ & 7.68 \\
+\bottomrule
+\end{tabular}
+\end{table}

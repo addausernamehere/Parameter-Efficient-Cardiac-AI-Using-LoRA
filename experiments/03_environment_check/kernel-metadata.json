@@ -1,0 +1,22 @@
+{
+  "id": "tamanna0110/mamba1",
+  "id_no": 143062903,
+  "title": "mamba1",
+  "code_file": "mamba1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "tamanna0110/echo112-frames",
+    "tamanna0110/mamba"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "NvidiaTeslaT4"
+}

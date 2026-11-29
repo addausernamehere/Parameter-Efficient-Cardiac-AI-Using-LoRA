@@ -1,0 +1,79 @@
+[{"stream_name":"stdout","time":0.76231589,"data":"FULL rank study\n"}
+,{"stream_name":"stdout","time":1.163706533,"data":"wheels: ['/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/causal_conv1d-1.0.0-cp313-cp313-linux_x86_64.whl', '/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/mamba_ssm-1.0.1-cp313-cp313-linux_x86_64.whl']\n"}
+,{"stream_name":"stdout","time":3.24284899,"data":"wheel install return code: 0 \n"}
+,{"stream_name":"stdout","time":5.93442942,"data":"einops/timm install return code: 0 \n"}
+,{"stream_name":"stdout","time":5.937103049,"data":"mamba_ssm __init__ patched out: True\n"}
+,{"stream_name":"stdout","time":6.084770066,"data":"vm_local.py -\u003e ['/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/vm_local.py']\n"}
+,{"stream_name":"stdout","time":6.310113357,"data":"videomamba_t16_k400_f16_res224.pth -\u003e ['/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/videomamba_t16_k400_f16_res224.pth']\n"}
+,{"stream_name":"stdout","time":6.744727952,"data":"echo_model.py -\u003e ['/kaggle/input/datasets/tamanna0110/echo-code/echo_model.py']\n"}
+,{"stream_name":"stdout","time":7.00735417,"data":"train_lib.py -\u003e ['/kaggle/input/datasets/tamanna0110/echo-code/train_lib.py']\n"}
+,{"stream_name":"stdout","time":7.226014622,"data":"lora.py -\u003e ['/kaggle/input/datasets/tamanna0110/echo-code/lora.py']\n"}
+,{"stream_name":"stdout","time":7.409360233,"data":"data: ['/kaggle/input/notebooks/tamanna0110/echo112-frames/echo112/index.csv']\n"}
+,{"stream_name":"stdout","time":7.526294132,"data":"frames.u8 -\u003e ['/kaggle/input/notebooks/tamanna0110/echo112-frames/echo112/frames.u8']\n"}
+,{"stream_name":"stdout","time":7.646748625,"data":"stats.json -\u003e ['/kaggle/input/notebooks/tamanna0110/echo112-frames/echo112/stats.json']\n"}
+,{"stream_name":"stdout","time":7.683405318,"data":"nvidia-smi:\n"}
+,{"stream_name":"stdout","time":7.683424147,"data":" GPU 0: Tesla T4 (UUID: GPU-7404b43f-6a55-fb47-e642-074af7a076bb)\n"}
+,{"stream_name":"stdout","time":7.683435181,"data":"GPU 1: Tesla T4 (UUID: GPU-7e5fa23a-2297-e870-e059-682936c720b8)\n"}
+,{"stream_name":"stdout","time":7.683438547,"data":"\n"}
+,{"stream_name":"stdout","time":7.68403909,"data":"[gpu0] START rank_r32_lr5e-4\n"}
+,{"stream_name":"stdout","time":22.367708265,"data":"[gpu0 rank_r32_lr5e-4] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:158: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":22.367779168,"data":"[gpu0 rank_r32_lr5e-4]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":22.367789302,"data":"[gpu0 rank_r32_lr5e-4] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:227: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":22.367795702,"data":"[gpu0 rank_r32_lr5e-4]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":22.367929335,"data":"[gpu0 rank_r32_lr5e-4] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:295: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":22.367938896,"data":"[gpu0 rank_r32_lr5e-4]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":22.367995353,"data":"[gpu0 rank_r32_lr5e-4] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:368: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":22.368116664,"data":"[gpu0 rank_r32_lr5e-4]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":22.368137166,"data":"[gpu0 rank_r32_lr5e-4] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:440: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":22.368147336,"data":"[gpu0 rank_r32_lr5e-4]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":22.368186648,"data":"[gpu0 rank_r32_lr5e-4] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:520: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":22.368222942,"data":"[gpu0 rank_r32_lr5e-4]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":22.373495874,"data":"[gpu0 rank_r32_lr5e-4] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:508: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":22.373511892,"data":"[gpu0 rank_r32_lr5e-4]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":22.37351618,"data":"[gpu0 rank_r32_lr5e-4] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:567: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":22.373520366,"data":"[gpu0 rank_r32_lr5e-4]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":22.456371316,"data":"[gpu0 rank_r32_lr5e-4] Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":22.456394499,"data":"[gpu0 rank_r32_lr5e-4] Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":23.581902238,"data":"[gpu0 rank_r32_lr5e-4] [rank_r32_lr5e-4] trainable 2,065,345 / 8,995,201 | 7465 train videos | 466 steps/epoch\n"}
+,{"stream_name":"stdout","time":40.356463495,"data":"[gpu0 rank_r32_lr5e-4] /kaggle/working/src/train_lib.py:131: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stdout","time":40.35652211,"data":"[gpu0 rank_r32_lr5e-4]   scaler.step(opt); scaler.update(); sched.step(); ls.append(loss.item())\n"}
+,{"stream_name":"stdout","time":571.161753623,"data":"[gpu0 rank_r32_lr5e-4] ep  1 | loss 0.0874 | val MAE 8.13 RMSE 11.84 R2 0.074 | 7.7 min | peak 2.49 GB\n"}
+,{"stream_name":"stdout","time":821.667130512,"data":"[gpu0 rank_r32_lr5e-4] ep  2 | loss 0.0595 | val MAE 6.99 RMSE 9.09 R2 0.455 | 3.8 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":1043.395959891,"data":"[gpu0 rank_r32_lr5e-4] ep  3 | loss 0.0479 | val MAE 6.22 RMSE 8.02 R2 0.576 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":1264.776086329,"data":"[gpu0 rank_r32_lr5e-4] ep  4 | loss 0.0428 | val MAE 6.07 RMSE 8.64 R2 0.507 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":1486.303172333,"data":"[gpu0 rank_r32_lr5e-4] ep  5 | loss 0.0384 | val MAE 5.78 RMSE 7.62 R2 0.616 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":1706.938454981,"data":"[gpu0 rank_r32_lr5e-4] ep  6 | loss 0.0367 | val MAE 5.21 RMSE 7.10 R2 0.667 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":1927.669264676,"data":"[gpu0 rank_r32_lr5e-4] ep  7 | loss 0.0349 | val MAE 5.32 RMSE 7.25 R2 0.652 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":2148.541598499,"data":"[gpu0 rank_r32_lr5e-4] ep  8 | loss 0.0336 | val MAE 4.90 RMSE 6.63 R2 0.710 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":2368.856163845,"data":"[gpu0 rank_r32_lr5e-4] ep  9 | loss 0.0324 | val MAE 5.66 RMSE 7.75 R2 0.604 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":2589.513521099,"data":"[gpu0 rank_r32_lr5e-4] ep 10 | loss 0.0316 | val MAE 4.87 RMSE 6.49 R2 0.722 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":2810.217455087,"data":"[gpu0 rank_r32_lr5e-4] ep 11 | loss 0.0298 | val MAE 5.61 RMSE 7.87 R2 0.591 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":3030.578009586,"data":"[gpu0 rank_r32_lr5e-4] ep 12 | loss 0.0293 | val MAE 5.30 RMSE 7.30 R2 0.648 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":3251.115496613,"data":"[gpu0 rank_r32_lr5e-4] ep 13 | loss 0.0281 | val MAE 5.92 RMSE 7.83 R2 0.595 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":3471.777944963,"data":"[gpu0 rank_r32_lr5e-4] ep 14 | loss 0.0268 | val MAE 4.77 RMSE 6.33 R2 0.735 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":3692.609991634,"data":"[gpu0 rank_r32_lr5e-4] ep 15 | loss 0.0262 | val MAE 4.52 RMSE 6.08 R2 0.756 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":3913.323214171,"data":"[gpu0 rank_r32_lr5e-4] ep 16 | loss 0.0255 | val MAE 4.63 RMSE 6.26 R2 0.742 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":4134.140462042,"data":"[gpu0 rank_r32_lr5e-4] ep 17 | loss 0.0248 | val MAE 4.48 RMSE 6.04 R2 0.759 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":4354.809513572,"data":"[gpu0 rank_r32_lr5e-4] ep 18 | loss 0.0238 | val MAE 4.48 RMSE 6.04 R2 0.759 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":4575.501577164,"data":"[gpu0 rank_r32_lr5e-4] ep 19 | loss 0.0229 | val MAE 4.38 RMSE 5.99 R2 0.763 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":4796.173995804,"data":"[gpu0 rank_r32_lr5e-4] ep 20 | loss 0.0218 | val MAE 4.54 RMSE 6.06 R2 0.757 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":5016.843091466,"data":"[gpu0 rank_r32_lr5e-4] ep 21 | loss 0.0212 | val MAE 4.38 RMSE 5.97 R2 0.765 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":5237.743567977,"data":"[gpu0 rank_r32_lr5e-4] ep 22 | loss 0.0204 | val MAE 4.35 RMSE 5.88 R2 0.772 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":5458.383746397,"data":"[gpu0 rank_r32_lr5e-4] ep 23 | loss 0.0194 | val MAE 4.33 RMSE 5.86 R2 0.773 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":5679.214136751,"data":"[gpu0 rank_r32_lr5e-4] ep 24 | loss 0.0189 | val MAE 4.32 RMSE 5.79 R2 0.779 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":5899.729985757,"data":"[gpu0 rank_r32_lr5e-4] ep 25 | loss 0.0183 | val MAE 4.31 RMSE 5.87 R2 0.772 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":6120.171881458,"data":"[gpu0 rank_r32_lr5e-4] ep 26 | loss 0.0183 | val MAE 4.25 RMSE 5.75 R2 0.782 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":6341.171436723,"data":"[gpu0 rank_r32_lr5e-4] ep 27 | loss 0.0171 | val MAE 4.25 RMSE 5.74 R2 0.782 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":6561.95100613,"data":"[gpu0 rank_r32_lr5e-4] ep 28 | loss 0.0174 | val MAE 4.26 RMSE 5.76 R2 0.781 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":6782.999031435,"data":"[gpu0 rank_r32_lr5e-4] ep 29 | loss 0.0171 | val MAE 4.25 RMSE 5.73 R2 0.783 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":7003.749932903,"data":"[gpu0 rank_r32_lr5e-4] ep 30 | loss 0.0171 | val MAE 4.25 RMSE 5.73 R2 0.783 | 3.3 min | peak 2.31 GB\n"}
+,{"stream_name":"stdout","time":7008.567033993,"data":"[gpu0] DONE rank_r32_lr5e-4 in 116.7 min -\u003e copied to /kaggle/working/out/rank_r32_lr5e-4\n"}
+,{"stream_name":"stdout","time":7008.572684524,"data":"deleted /kaggle/working/runs/rank_r32_lr5e-4/last.pt\n"}
+,{"stream_name":"stdout","time":7008.573832882,"data":"rank_r32_lr5e-4 trainable  2,065,345 | best val MAE 4.247 | best ep 26 | epochs 30 | finished True\n"}
+,{"stream_name":"stderr","time":7010.603190079,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7010.603226409,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7010.803743461,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7010.803775583,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7011.587828935,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7012.522221803,"data":"[NbConvertApp] Writing 320761 bytes to __results__.html\n"}
+]

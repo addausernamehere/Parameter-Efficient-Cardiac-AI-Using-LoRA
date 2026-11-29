@@ -1,0 +1,15 @@
+# Environment used for all runs: Kaggle notebook, 2x Tesla T4 (sm_75), Python 3.13, PyTorch 2.11 + CUDA 13.0
+torch
+numpy
+pandas
+einops
+timm
+opencv-python
+pillow
+matplotlib
+gradio          # only for the live dashboard (kernels/dashboard)
+
+# Mamba CUDA kernels: not on PyPI for this GPU/CUDA combination. We compiled them ourselves
+# (see README, "Mamba kernels"):
+#   mamba-ssm==1.0.1
+#   causal-conv1d==1.0.0

@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Single comparison table on the official test set (1,277 videos, one pass, 2 clips per video). MAE with 95\% bootstrap interval, RMSE in EF points. Training time and GPU memory come from the training runs (two runs shared one machine); inference time is the median per video after merging LoRA (Tesla T4, fp16); storage is the saved \texttt{best.pt}. Single training run (seed 0) for every row.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrcccccrrrrr}
+\toprule
+Model & Trainable & Ratio (\%) & MAE (95\% CI) & RMSE & $R^2$ & Pearson & min/epoch & Total (min) & Peak GPU (GB) & Infer. (ms) & Storage (MB) \\
+\midrule
+Head-only & 193 & 0.003 & 8.21 (7.74--8.69) & 11.92 & 0.049 & 0.370 & 1.03 & 30.8 & 0.39 & 34.4 & 0.002 \\
+Full fine-tuning & 6{,}930{,}049 & 100.00 & 4.46 (4.24--4.68) & 6.02 & 0.758 & 0.872 & 3.58 & 107.3 & 2.51 & 34.9 & 26.56 \\
+LoRA A (in/out proj, r8) & 295{,}105 & 4.26 & 4.62 (4.39--4.84) & 6.21 & 0.742 & 0.862 & 3.55 & 106.4 & 2.48 & 34.4 & 1.15 \\
+LoRA B (SSM proj, r8) & 316{,}609 & 4.57 & 4.96 (4.71--5.21) & 6.68 & 0.701 & 0.840 & 3.52 & 105.7 & 2.14 & 37.5 & 1.26 \\
+LoRA C (all six, r4) & 305{,}857 & 4.41 & 4.56 (4.33--4.78) & 6.17 & 0.746 & 0.865 & 3.43 & 103.0 & 2.48 & 34.9 & 1.24 \\
+\textbf{LoRA D (ours)} & \textbf{305{,}673} & \textbf{4.41} & \textbf{4.54 (4.32--4.76)} & \textbf{6.13} & \textbf{0.749} & \textbf{0.866} & \textbf{3.49} & \textbf{104.6} & \textbf{2.48} & \textbf{34.2} & \textbf{1.24} \\
+\bottomrule
+\end{tabular}
+\end{table*}

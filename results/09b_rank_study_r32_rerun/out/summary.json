@@ -1,0 +1,9 @@
+{
+ "rank_r32_lr5e-4": {
+  "trainable": 2065345,
+  "best_val_mae": 4.2469329833984375,
+  "best_epoch": 26,
+  "epochs_run": 30,
+  "finished": true
+ }
+}

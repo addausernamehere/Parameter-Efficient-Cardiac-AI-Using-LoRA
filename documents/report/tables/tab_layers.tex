@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{The six projection layers of each Mamba mixer that can carry LoRA. A rank-$r$ adapter adds $r(d_{in}+d_{out})$ parameters per layer.}
+\label{tab:layers}
+\footnotesize
+\begin{tabular}{lcrr}
+\toprule
+Layer & $d_{in}\to d_{out}$ & Per unit rank & $\times 24$ blocks \\
+\midrule
+\texttt{in\_proj} & $192\to768$ & 960 & 23,040 \\
+\texttt{x\_proj} & $384\to44$ & 428 & 10,272 \\
+\texttt{dt\_proj} & $12\to384$ & 396 & 9,504 \\
+\texttt{x\_proj\_b} & $384\to44$ & 428 & 10,272 \\
+\texttt{dt\_proj\_b} & $12\to384$ & 396 & 9,504 \\
+\texttt{out\_proj} & $384\to192$ & 576 & 13,824 \\
+\midrule
+All six & & 3,184 & 76,416 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,354 @@
+[{"stream_name":"stdout","time":1.486074344,"data":"FULL reduced-data study\n"}
+,{"stream_name":"stdout","time":1.779736179,"data":"wheels: ['/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/causal_conv1d-1.0.0-cp313-cp313-linux_x86_64.whl', '/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/mamba_ssm-1.0.1-cp313-cp313-linux_x86_64.whl']\n"}
+,{"stream_name":"stdout","time":3.77419961,"data":"wheel install return code: 0 \n"}
+,{"stream_name":"stdout","time":7.2561504150000005,"data":"einops/timm install return code: 0 \n"}
+,{"stream_name":"stdout","time":7.258942821,"data":"mamba_ssm __init__ patched out: True\n"}
+,{"stream_name":"stdout","time":7.367104645,"data":"vm_local.py -\u003e ['/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/vm_local.py']\n"}
+,{"stream_name":"stdout","time":7.516415956,"data":"videomamba_t16_k400_f16_res224.pth -\u003e ['/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/videomamba_t16_k400_f16_res224.pth']\n"}
+,{"stream_name":"stdout","time":7.762267178,"data":"echo_model.py -\u003e ['/kaggle/input/datasets/tamanna0110/echo-code/echo_model.py']\n"}
+,{"stream_name":"stdout","time":7.908327072,"data":"train_lib.py -\u003e ['/kaggle/input/datasets/tamanna0110/echo-code/train_lib.py']\n"}
+,{"stream_name":"stdout","time":8.032166215,"data":"lora.py -\u003e ['/kaggle/input/datasets/tamanna0110/echo-code/lora.py']\n"}
+,{"stream_name":"stdout","time":8.154185009,"data":"data: ['/kaggle/input/notebooks/tamanna0110/echo112-frames/echo112/index.csv']\n"}
+,{"stream_name":"stdout","time":8.221129855,"data":"frames.u8 -\u003e ['/kaggle/input/notebooks/tamanna0110/echo112-frames/echo112/frames.u8']\n"}
+,{"stream_name":"stdout","time":8.318402647,"data":"stats.json -\u003e ['/kaggle/input/notebooks/tamanna0110/echo112-frames/echo112/stats.json']\n"}
+,{"stream_name":"stdout","time":8.356464816,"data":"nvidia-smi:\n"}
+,{"stream_name":"stdout","time":8.356482887,"data":" GPU 0: Tesla T4 (UUID: GPU-f4a31bac-7be5-5890-2681-0ece58061e1e)\n"}
+,{"stream_name":"stdout","time":8.356488672,"data":"GPU 1: Tesla T4 (UUID: GPU-54285c3c-3c93-7d77-1a5f-297613c4f30d)\n"}
+,{"stream_name":"stdout","time":8.356494216,"data":"\n"}
+,{"stream_name":"stdout","time":8.357175034,"data":"[gpu0] START full_50pct\n"}
+,{"stream_name":"stdout","time":8.357606714,"data":"[gpu1] START D_50pct\n"}
+,{"stream_name":"stdout","time":27.50768498,"data":"[gpu0 full_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:158: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.50771447,"data":"[gpu0 full_50pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":27.507720269,"data":"[gpu0 full_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:227: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.507904749,"data":"[gpu0 full_50pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":27.50791531,"data":"[gpu0 full_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:295: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.507920996,"data":"[gpu0 full_50pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":27.50792549,"data":"[gpu0 full_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:368: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.507942405,"data":"[gpu0 full_50pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":27.508044462,"data":"[gpu0 full_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:440: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.508079462,"data":"[gpu0 full_50pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":27.508139743,"data":"[gpu0 full_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:520: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.508199135,"data":"[gpu0 full_50pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":27.508830323,"data":"[gpu1 D_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:158: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.508857749,"data":"[gpu1 D_50pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":27.50886278,"data":"[gpu1 D_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:227: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.508867195,"data":"[gpu1 D_50pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":27.508870672,"data":"[gpu1 D_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:295: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.508874765,"data":"[gpu1 D_50pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":27.509126758,"data":"[gpu1 D_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:368: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.509145554,"data":"[gpu1 D_50pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":27.509150865,"data":"[gpu1 D_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:440: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.509156101,"data":"[gpu1 D_50pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":27.509160662,"data":"[gpu1 D_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:520: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.509165735,"data":"[gpu1 D_50pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":27.514221806,"data":"[gpu0 full_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:508: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.514239534,"data":"[gpu0 full_50pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":27.51424432,"data":"[gpu0 full_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:567: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.514258109,"data":"[gpu0 full_50pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":27.515266213,"data":"[gpu1 D_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:508: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.515282354,"data":"[gpu1 D_50pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":27.515286889,"data":"[gpu1 D_50pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:567: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":27.515291182,"data":"[gpu1 D_50pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":27.559025588,"data":"[gpu1 D_50pct] Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":27.559042202,"data":"[gpu1 D_50pct] Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":27.559272874,"data":"[gpu0 full_50pct] Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":27.559289233,"data":"[gpu0 full_50pct] Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":28.858310355,"data":"[gpu0 full_50pct] [full_50pct] trainable 6,930,049 / 6,930,049 | 3732 train videos | 233 steps/epoch\n"}
+,{"stream_name":"stdout","time":29.117933307,"data":"[gpu1 D_50pct] [D_50pct] trainable 305,673 / 7,235,529 | 3732 train videos | 233 steps/epoch\n"}
+,{"stream_name":"stdout","time":46.376850042,"data":"[gpu1 D_50pct] /kaggle/working/src/train_lib.py:131: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stdout","time":46.376894333,"data":"[gpu1 D_50pct]   scaler.step(opt); scaler.update(); sched.step(); ls.append(loss.item())\n"}
+,{"stream_name":"stdout","time":47.918803655,"data":"[gpu0 full_50pct] /kaggle/working/src/train_lib.py:131: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stdout","time":47.918864951,"data":"[gpu0 full_50pct]   scaler.step(opt); scaler.update(); sched.step(); ls.append(loss.item())\n"}
+,{"stream_name":"stdout","time":305.302553521,"data":"[gpu1 D_50pct] ep  1 | loss 0.1073 | val MAE 8.41 RMSE 12.51 R2 -0.034 | 3.5 min | peak 2.48 GB\n"}
+,{"stream_name":"stdout","time":305.369754424,"data":"[gpu0 full_50pct] ep  1 | loss 0.0985 | val MAE 9.04 RMSE 13.57 R2 -0.217 | 3.5 min | peak 2.51 GB\n"}
+,{"stream_name":"stdout","time":429.266336168,"data":"[gpu1 D_50pct] ep  2 | loss 0.0653 | val MAE 7.93 RMSE 10.47 R2 0.277 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":433.877175141,"data":"[gpu0 full_50pct] ep  2 | loss 0.0674 | val MAE 9.59 RMSE 13.72 R2 -0.244 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":552.61108295,"data":"[gpu1 D_50pct] ep  3 | loss 0.0579 | val MAE 7.06 RMSE 9.14 R2 0.449 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":564.037176279,"data":"[gpu0 full_50pct] ep  3 | loss 0.0573 | val MAE 7.31 RMSE 10.60 R2 0.258 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":675.829262544,"data":"[gpu1 D_50pct] ep  4 | loss 0.0523 | val MAE 6.66 RMSE 9.32 R2 0.426 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":694.288833931,"data":"[gpu0 full_50pct] ep  4 | loss 0.0502 | val MAE 6.66 RMSE 9.33 R2 0.425 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":799.419053726,"data":"[gpu1 D_50pct] ep  5 | loss 0.0475 | val MAE 6.48 RMSE 8.91 R2 0.475 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":823.914878733,"data":"[gpu0 full_50pct] ep  5 | loss 0.0470 | val MAE 6.00 RMSE 8.41 R2 0.533 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":922.677091883,"data":"[gpu1 D_50pct] ep  6 | loss 0.0430 | val MAE 6.24 RMSE 8.96 R2 0.470 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":953.94387568,"data":"[gpu0 full_50pct] ep  6 | loss 0.0418 | val MAE 5.88 RMSE 8.18 R2 0.558 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":1045.599956816,"data":"[gpu1 D_50pct] ep  7 | loss 0.0406 | val MAE 6.44 RMSE 8.27 R2 0.548 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":1083.2694879,"data":"[gpu0 full_50pct] ep  7 | loss 0.0405 | val MAE 6.55 RMSE 8.49 R2 0.524 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":1168.427206372,"data":"[gpu1 D_50pct] ep  8 | loss 0.0392 | val MAE 6.10 RMSE 7.67 R2 0.611 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":1213.084948468,"data":"[gpu0 full_50pct] ep  8 | loss 0.0375 | val MAE 5.78 RMSE 7.46 R2 0.633 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":1291.153799258,"data":"[gpu1 D_50pct] ep  9 | loss 0.0377 | val MAE 5.39 RMSE 7.32 R2 0.647 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":1342.611784992,"data":"[gpu0 full_50pct] ep  9 | loss 0.0357 | val MAE 5.14 RMSE 6.99 R2 0.677 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":1413.964648665,"data":"[gpu1 D_50pct] ep 10 | loss 0.0341 | val MAE 5.15 RMSE 7.18 R2 0.660 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":1471.981818741,"data":"[gpu0 full_50pct] ep 10 | loss 0.0330 | val MAE 4.95 RMSE 6.73 R2 0.701 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":1536.939474912,"data":"[gpu1 D_50pct] ep 11 | loss 0.0344 | val MAE 5.43 RMSE 7.55 R2 0.623 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":1601.749983638,"data":"[gpu0 full_50pct] ep 11 | loss 0.0322 | val MAE 5.24 RMSE 7.23 R2 0.655 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":1659.95583742,"data":"[gpu1 D_50pct] ep 12 | loss 0.0325 | val MAE 5.26 RMSE 6.92 R2 0.684 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":1731.766674204,"data":"[gpu0 full_50pct] ep 12 | loss 0.0316 | val MAE 5.09 RMSE 6.66 R2 0.707 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":1783.207562215,"data":"[gpu1 D_50pct] ep 13 | loss 0.0332 | val MAE 5.05 RMSE 6.66 R2 0.707 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":1861.220047065,"data":"[gpu0 full_50pct] ep 13 | loss 0.0305 | val MAE 4.78 RMSE 6.43 R2 0.727 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":1906.172914753,"data":"[gpu1 D_50pct] ep 14 | loss 0.0314 | val MAE 5.03 RMSE 6.62 R2 0.710 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":1990.661907399,"data":"[gpu0 full_50pct] ep 14 | loss 0.0292 | val MAE 4.64 RMSE 6.23 R2 0.744 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":2029.306147267,"data":"[gpu1 D_50pct] ep 15 | loss 0.0301 | val MAE 5.02 RMSE 6.75 R2 0.699 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":2120.373937417,"data":"[gpu0 full_50pct] ep 15 | loss 0.0276 | val MAE 4.73 RMSE 6.33 R2 0.735 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":2152.464254455,"data":"[gpu1 D_50pct] ep 16 | loss 0.0291 | val MAE 4.97 RMSE 6.79 R2 0.696 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":2250.220849602,"data":"[gpu0 full_50pct] ep 16 | loss 0.0262 | val MAE 4.77 RMSE 6.46 R2 0.724 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":2275.544722839,"data":"[gpu1 D_50pct] ep 17 | loss 0.0282 | val MAE 4.79 RMSE 6.44 R2 0.726 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":2379.863506664,"data":"[gpu0 full_50pct] ep 17 | loss 0.0258 | val MAE 5.15 RMSE 6.95 R2 0.681 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":2398.730870354,"data":"[gpu1 D_50pct] ep 18 | loss 0.0268 | val MAE 4.77 RMSE 6.48 R2 0.723 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":2509.801128648,"data":"[gpu0 full_50pct] ep 18 | loss 0.0249 | val MAE 4.73 RMSE 6.37 R2 0.732 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":2521.98201944,"data":"[gpu1 D_50pct] ep 19 | loss 0.0258 | val MAE 4.73 RMSE 6.39 R2 0.730 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":2639.973361965,"data":"[gpu0 full_50pct] ep 19 | loss 0.0236 | val MAE 4.58 RMSE 6.23 R2 0.744 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":2645.174353163,"data":"[gpu1 D_50pct] ep 20 | loss 0.0249 | val MAE 4.70 RMSE 6.37 R2 0.732 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":2768.27834072,"data":"[gpu1 D_50pct] ep 21 | loss 0.0243 | val MAE 4.76 RMSE 6.50 R2 0.721 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":2770.130922974,"data":"[gpu0 full_50pct] ep 20 | loss 0.0224 | val MAE 4.61 RMSE 6.17 R2 0.748 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":2891.444545465,"data":"[gpu1 D_50pct] ep 22 | loss 0.0238 | val MAE 4.65 RMSE 6.30 R2 0.738 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":2899.695448498,"data":"[gpu0 full_50pct] ep 21 | loss 0.0217 | val MAE 4.59 RMSE 6.16 R2 0.749 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":3014.456838344,"data":"[gpu1 D_50pct] ep 23 | loss 0.0227 | val MAE 4.88 RMSE 6.49 R2 0.722 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":3029.107164556,"data":"[gpu0 full_50pct] ep 22 | loss 0.0204 | val MAE 4.58 RMSE 6.14 R2 0.751 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":3137.468220257,"data":"[gpu1 D_50pct] ep 24 | loss 0.0230 | val MAE 4.67 RMSE 6.36 R2 0.733 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":3158.989357415,"data":"[gpu0 full_50pct] ep 23 | loss 0.0203 | val MAE 4.65 RMSE 6.17 R2 0.748 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":3260.551648982,"data":"[gpu1 D_50pct] ep 25 | loss 0.0224 | val MAE 4.70 RMSE 6.38 R2 0.731 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":3288.703286558,"data":"[gpu0 full_50pct] ep 24 | loss 0.0195 | val MAE 4.55 RMSE 6.09 R2 0.755 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":3383.566651215,"data":"[gpu1 D_50pct] ep 26 | loss 0.0220 | val MAE 4.67 RMSE 6.30 R2 0.738 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":3418.339775566,"data":"[gpu0 full_50pct] ep 25 | loss 0.0194 | val MAE 4.56 RMSE 6.13 R2 0.751 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":3506.946676159,"data":"[gpu1 D_50pct] ep 27 | loss 0.0217 | val MAE 4.66 RMSE 6.29 R2 0.739 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":3548.325123812,"data":"[gpu0 full_50pct] ep 26 | loss 0.0187 | val MAE 4.59 RMSE 6.13 R2 0.752 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":3630.128689629,"data":"[gpu1 D_50pct] ep 28 | loss 0.0214 | val MAE 4.67 RMSE 6.30 R2 0.738 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":3678.123356592,"data":"[gpu0 full_50pct] ep 27 | loss 0.0188 | val MAE 4.59 RMSE 6.15 R2 0.750 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":3753.169447727,"data":"[gpu1 D_50pct] ep 29 | loss 0.0208 | val MAE 4.66 RMSE 6.31 R2 0.737 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":3807.863696554,"data":"[gpu0 full_50pct] ep 28 | loss 0.0179 | val MAE 4.57 RMSE 6.13 R2 0.752 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":3876.156837063,"data":"[gpu1 D_50pct] ep 30 | loss 0.0214 | val MAE 4.66 RMSE 6.30 R2 0.737 | 1.7 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":3882.821476918,"data":"[gpu1] DONE D_50pct in 64.6 min -\u003e copied to /kaggle/working/out/D_50pct\n"}
+,{"stream_name":"stdout","time":3882.821884024,"data":"[gpu1] START full_25pct\n"}
+,{"stream_name":"stdout","time":3886.887702812,"data":"[gpu1 full_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:158: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":3886.887733245,"data":"[gpu1 full_25pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":3886.88773841,"data":"[gpu1 full_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:227: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":3886.887743532,"data":"[gpu1 full_25pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":3886.887919736,"data":"[gpu1 full_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:295: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":3886.887926645,"data":"[gpu1 full_25pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":3886.88822698,"data":"[gpu1 full_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:368: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":3886.888256902,"data":"[gpu1 full_25pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":3886.88826348,"data":"[gpu1 full_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:440: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":3886.888268728,"data":"[gpu1 full_25pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":3886.888273054,"data":"[gpu1 full_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:520: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":3886.888278451,"data":"[gpu1 full_25pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":3886.893749517,"data":"[gpu1 full_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:508: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":3886.893775436,"data":"[gpu1 full_25pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":3886.893781599,"data":"[gpu1 full_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:567: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":3886.893786838,"data":"[gpu1 full_25pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":3886.900963597,"data":"[gpu1 full_25pct] Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":3886.900981252,"data":"[gpu1 full_25pct] Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":3887.582946038,"data":"[gpu1 full_25pct] [full_25pct] trainable 6,930,049 / 6,930,049 | 1866 train videos | 116 steps/epoch\n"}
+,{"stream_name":"stdout","time":3893.570316333,"data":"[gpu1 full_25pct] /kaggle/working/src/train_lib.py:131: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stdout","time":3893.570381479,"data":"[gpu1 full_25pct]   scaler.step(opt); scaler.update(); sched.step(); ls.append(loss.item())\n"}
+,{"stream_name":"stdout","time":3937.649701438,"data":"[gpu0 full_50pct] ep 29 | loss 0.0180 | val MAE 4.57 RMSE 6.13 R2 0.752 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":3965.773101695,"data":"[gpu1 full_25pct] ep  1 | loss 0.1187 | val MAE 11.54 RMSE 13.28 R2 -0.165 | 1.0 min | peak 2.51 GB\n"}
+,{"stream_name":"stdout","time":4037.807338116,"data":"[gpu1 full_25pct] ep  2 | loss 0.0730 | val MAE 8.87 RMSE 11.92 R2 0.062 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4067.194313745,"data":"[gpu0 full_50pct] ep 30 | loss 0.0178 | val MAE 4.57 RMSE 6.13 R2 0.752 | 1.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4068.86085641,"data":"[gpu0] DONE full_50pct in 67.7 min -\u003e copied to /kaggle/working/out/full_50pct\n"}
+,{"stream_name":"stdout","time":4068.861050099,"data":"[gpu0] START D_25pct\n"}
+,{"stream_name":"stdout","time":4073.054244195,"data":"[gpu0 D_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:158: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":4073.054295597,"data":"[gpu0 D_25pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":4073.054302614,"data":"[gpu0 D_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:227: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":4073.054308076,"data":"[gpu0 D_25pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":4073.054853057,"data":"[gpu0 D_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:295: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":4073.054888105,"data":"[gpu0 D_25pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":4073.054894857,"data":"[gpu0 D_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:368: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":4073.054901118,"data":"[gpu0 D_25pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":4073.054907158,"data":"[gpu0 D_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:440: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":4073.054913609,"data":"[gpu0 D_25pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":4073.054919194,"data":"[gpu0 D_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:520: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":4073.054937138,"data":"[gpu0 D_25pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":4073.060723909,"data":"[gpu0 D_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:508: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":4073.060741927,"data":"[gpu0 D_25pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":4073.060746614,"data":"[gpu0 D_25pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:567: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":4073.060750376,"data":"[gpu0 D_25pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":4073.067998411,"data":"[gpu0 D_25pct] Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":4073.068013932,"data":"[gpu0 D_25pct] Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":4073.833250568,"data":"[gpu0 D_25pct] [D_25pct] trainable 305,673 / 7,235,529 | 1866 train videos | 116 steps/epoch\n"}
+,{"stream_name":"stdout","time":4079.045921564,"data":"[gpu0 D_25pct] /kaggle/working/src/train_lib.py:131: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stdout","time":4079.04600302,"data":"[gpu0 D_25pct]   scaler.step(opt); scaler.update(); sched.step(); ls.append(loss.item())\n"}
+,{"stream_name":"stdout","time":4109.76137194,"data":"[gpu1 full_25pct] ep  3 | loss 0.0715 | val MAE 9.38 RMSE 14.09 R2 -0.311 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4154.517083979,"data":"[gpu0 D_25pct] ep  1 | loss 0.1266 | val MAE 8.45 RMSE 12.10 R2 0.033 | 1.0 min | peak 2.48 GB\n"}
+,{"stream_name":"stdout","time":4181.810412175,"data":"[gpu1 full_25pct] ep  4 | loss 0.0673 | val MAE 8.35 RMSE 11.32 R2 0.154 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4229.865895107,"data":"[gpu0 D_25pct] ep  2 | loss 0.0690 | val MAE 8.61 RMSE 11.71 R2 0.094 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":4253.549862295,"data":"[gpu1 full_25pct] ep  5 | loss 0.0630 | val MAE 8.83 RMSE 10.75 R2 0.236 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4305.419139982,"data":"[gpu0 D_25pct] ep  3 | loss 0.0665 | val MAE 8.17 RMSE 12.16 R2 0.023 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":4325.574126256,"data":"[gpu1 full_25pct] ep  6 | loss 0.0592 | val MAE 7.49 RMSE 10.39 R2 0.287 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4380.872019177,"data":"[gpu0 D_25pct] ep  4 | loss 0.0638 | val MAE 7.92 RMSE 10.53 R2 0.267 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":4397.628868845,"data":"[gpu1 full_25pct] ep  7 | loss 0.0558 | val MAE 7.04 RMSE 9.34 R2 0.423 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4456.487685506,"data":"[gpu0 D_25pct] ep  5 | loss 0.0623 | val MAE 7.55 RMSE 10.59 R2 0.260 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":4469.760130353,"data":"[gpu1 full_25pct] ep  8 | loss 0.0508 | val MAE 8.36 RMSE 11.22 R2 0.169 | 0.9 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4532.094274513,"data":"[gpu0 D_25pct] ep  6 | loss 0.0563 | val MAE 7.46 RMSE 10.57 R2 0.262 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":4541.83595139,"data":"[gpu1 full_25pct] ep  9 | loss 0.0493 | val MAE 6.28 RMSE 8.53 R2 0.519 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4607.64986366,"data":"[gpu0 D_25pct] ep  7 | loss 0.0532 | val MAE 7.25 RMSE 9.67 R2 0.383 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":4614.084724914,"data":"[gpu1 full_25pct] ep 10 | loss 0.0444 | val MAE 6.61 RMSE 8.50 R2 0.523 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4683.27591025,"data":"[gpu0 D_25pct] ep  8 | loss 0.0494 | val MAE 6.96 RMSE 9.46 R2 0.409 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":4686.029437495,"data":"[gpu1 full_25pct] ep 11 | loss 0.0444 | val MAE 6.48 RMSE 9.13 R2 0.450 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4757.967586033,"data":"[gpu1 full_25pct] ep 12 | loss 0.0439 | val MAE 6.35 RMSE 8.49 R2 0.524 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4758.949573182,"data":"[gpu0 D_25pct] ep  9 | loss 0.0462 | val MAE 6.27 RMSE 8.54 R2 0.519 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":4830.037467691,"data":"[gpu1 full_25pct] ep 13 | loss 0.0378 | val MAE 5.93 RMSE 8.18 R2 0.558 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4834.766116156,"data":"[gpu0 D_25pct] ep 10 | loss 0.0443 | val MAE 6.12 RMSE 8.04 R2 0.573 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":4902.107845227,"data":"[gpu1 full_25pct] ep 14 | loss 0.0376 | val MAE 6.05 RMSE 8.50 R2 0.522 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4910.697342256,"data":"[gpu0 D_25pct] ep 11 | loss 0.0400 | val MAE 6.19 RMSE 8.30 R2 0.544 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":4974.071274658,"data":"[gpu1 full_25pct] ep 15 | loss 0.0348 | val MAE 5.53 RMSE 7.49 R2 0.630 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":4986.301915913,"data":"[gpu0 D_25pct] ep 12 | loss 0.0408 | val MAE 6.55 RMSE 8.91 R2 0.475 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":5046.096598803,"data":"[gpu1 full_25pct] ep 16 | loss 0.0331 | val MAE 5.66 RMSE 7.92 R2 0.586 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":5061.93708628,"data":"[gpu0 D_25pct] ep 13 | loss 0.0389 | val MAE 6.00 RMSE 8.42 R2 0.532 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":5118.062483177,"data":"[gpu1 full_25pct] ep 17 | loss 0.0314 | val MAE 5.88 RMSE 8.12 R2 0.564 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":5137.192871757,"data":"[gpu0 D_25pct] ep 14 | loss 0.0382 | val MAE 6.10 RMSE 8.66 R2 0.504 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":5190.161320704,"data":"[gpu1 full_25pct] ep 18 | loss 0.0311 | val MAE 5.46 RMSE 7.49 R2 0.630 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":5212.621669696,"data":"[gpu0 D_25pct] ep 15 | loss 0.0351 | val MAE 5.77 RMSE 7.84 R2 0.594 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":5262.356725251,"data":"[gpu1 full_25pct] ep 19 | loss 0.0278 | val MAE 5.45 RMSE 7.46 R2 0.632 | 0.9 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":5288.350337923,"data":"[gpu0 D_25pct] ep 16 | loss 0.0327 | val MAE 5.69 RMSE 7.73 R2 0.605 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":5334.462931954,"data":"[gpu1 full_25pct] ep 20 | loss 0.0265 | val MAE 5.33 RMSE 7.36 R2 0.642 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":5363.678246064,"data":"[gpu0 D_25pct] ep 17 | loss 0.0325 | val MAE 5.87 RMSE 8.14 R2 0.563 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":5406.500955856,"data":"[gpu1 full_25pct] ep 21 | loss 0.0261 | val MAE 5.22 RMSE 7.20 R2 0.658 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":5438.986605993,"data":"[gpu0 D_25pct] ep 18 | loss 0.0307 | val MAE 5.49 RMSE 7.49 R2 0.629 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":5478.510722536,"data":"[gpu1 full_25pct] ep 22 | loss 0.0247 | val MAE 5.32 RMSE 7.26 R2 0.652 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":5514.36682944,"data":"[gpu0 D_25pct] ep 19 | loss 0.0307 | val MAE 5.45 RMSE 7.47 R2 0.632 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":5550.509456919,"data":"[gpu1 full_25pct] ep 23 | loss 0.0246 | val MAE 5.23 RMSE 7.16 R2 0.661 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":5589.84727057,"data":"[gpu0 D_25pct] ep 20 | loss 0.0278 | val MAE 5.44 RMSE 7.28 R2 0.650 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":5622.702000989,"data":"[gpu1 full_25pct] ep 24 | loss 0.0234 | val MAE 5.22 RMSE 7.15 R2 0.663 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":5665.513031056,"data":"[gpu0 D_25pct] ep 21 | loss 0.0259 | val MAE 5.30 RMSE 7.22 R2 0.656 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":5694.790831637,"data":"[gpu1 full_25pct] ep 25 | loss 0.0237 | val MAE 5.22 RMSE 7.11 R2 0.666 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":5741.157338364,"data":"[gpu0 D_25pct] ep 22 | loss 0.0255 | val MAE 5.33 RMSE 7.26 R2 0.652 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":5767.063752678,"data":"[gpu1 full_25pct] ep 26 | loss 0.0229 | val MAE 5.21 RMSE 7.11 R2 0.666 | 0.9 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":5817.137475281,"data":"[gpu0 D_25pct] ep 23 | loss 0.0254 | val MAE 5.33 RMSE 7.22 R2 0.656 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":5839.206294766,"data":"[gpu1 full_25pct] ep 27 | loss 0.0234 | val MAE 5.21 RMSE 7.12 R2 0.665 | 0.9 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":5893.160152967,"data":"[gpu0 D_25pct] ep 24 | loss 0.0246 | val MAE 5.31 RMSE 7.20 R2 0.657 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":5911.315044146,"data":"[gpu1 full_25pct] ep 28 | loss 0.0216 | val MAE 5.19 RMSE 7.10 R2 0.667 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":5968.941671469,"data":"[gpu0 D_25pct] ep 25 | loss 0.0241 | val MAE 5.29 RMSE 7.12 R2 0.666 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":5983.361784302,"data":"[gpu1 full_25pct] ep 29 | loss 0.0225 | val MAE 5.19 RMSE 7.10 R2 0.668 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6044.567321956,"data":"[gpu0 D_25pct] ep 26 | loss 0.0241 | val MAE 5.28 RMSE 7.11 R2 0.666 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6055.394698391,"data":"[gpu1 full_25pct] ep 30 | loss 0.0209 | val MAE 5.19 RMSE 7.09 R2 0.668 | 0.8 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6056.795493403,"data":"[gpu1] DONE full_25pct in 36.2 min -\u003e copied to /kaggle/working/out/full_25pct\n"}
+,{"stream_name":"stdout","time":6056.795934421,"data":"[gpu1] START full_10pct\n"}
+,{"stream_name":"stdout","time":6060.969771105,"data":"[gpu1 full_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:158: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6060.971702809,"data":"[gpu1 full_10pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":6060.971729917,"data":"[gpu1 full_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:227: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6060.971737742,"data":"[gpu1 full_10pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":6060.971742835,"data":"[gpu1 full_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:295: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6060.97175529,"data":"[gpu1 full_10pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":6060.971759023,"data":"[gpu1 full_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:368: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6060.971763194,"data":"[gpu1 full_10pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":6060.971766353,"data":"[gpu1 full_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:440: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6060.971770069,"data":"[gpu1 full_10pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":6060.971773317,"data":"[gpu1 full_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:520: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6060.971776942,"data":"[gpu1 full_10pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":6060.97720321,"data":"[gpu1 full_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:508: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6060.977223471,"data":"[gpu1 full_10pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":6060.977281833,"data":"[gpu1 full_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:567: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6060.977340829,"data":"[gpu1 full_10pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":6060.985374877,"data":"[gpu1 full_10pct] Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":6060.98539241,"data":"[gpu1 full_10pct] Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":6061.654700887,"data":"[gpu1 full_10pct] [full_10pct] trainable 6,930,049 / 6,930,049 | 746 train videos | 46 steps/epoch\n"}
+,{"stream_name":"stdout","time":6067.65319911,"data":"[gpu1 full_10pct] /kaggle/working/src/train_lib.py:131: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stdout","time":6067.653246789,"data":"[gpu1 full_10pct]   scaler.step(opt); scaler.update(); sched.step(); ls.append(loss.item())\n"}
+,{"stream_name":"stdout","time":6109.548546945,"data":"[gpu1 full_10pct] ep  1 | loss 0.1454 | val MAE 11.63 RMSE 13.43 R2 -0.191 | 0.4 min | peak 2.51 GB\n"}
+,{"stream_name":"stdout","time":6120.018390164,"data":"[gpu0 D_25pct] ep 27 | loss 0.0244 | val MAE 5.26 RMSE 7.15 R2 0.662 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6150.620044231,"data":"[gpu1 full_10pct] ep  2 | loss 0.0815 | val MAE 9.79 RMSE 14.36 R2 -0.362 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6192.171877199,"data":"[gpu1 full_10pct] ep  3 | loss 0.0741 | val MAE 10.55 RMSE 15.18 R2 -0.521 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6195.510738976,"data":"[gpu0 D_25pct] ep 28 | loss 0.0238 | val MAE 5.26 RMSE 7.13 R2 0.664 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6233.382756622,"data":"[gpu1 full_10pct] ep  4 | loss 0.0700 | val MAE 9.82 RMSE 11.87 R2 0.070 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6271.214917847,"data":"[gpu0 D_25pct] ep 29 | loss 0.0233 | val MAE 5.27 RMSE 7.14 R2 0.664 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6274.883287274,"data":"[gpu1 full_10pct] ep  5 | loss 0.0662 | val MAE 8.13 RMSE 11.83 R2 0.075 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6316.112779261,"data":"[gpu1 full_10pct] ep  6 | loss 0.0676 | val MAE 8.99 RMSE 11.27 R2 0.161 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6347.115429333,"data":"[gpu0 D_25pct] ep 30 | loss 0.0231 | val MAE 5.27 RMSE 7.14 R2 0.664 | 0.9 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6348.483089532,"data":"[gpu0] DONE D_25pct in 38.0 min -\u003e copied to /kaggle/working/out/D_25pct\n"}
+,{"stream_name":"stdout","time":6348.483222537,"data":"[gpu0] START D_10pct\n"}
+,{"stream_name":"stdout","time":6352.814787583,"data":"[gpu0 D_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:158: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6352.814817792,"data":"[gpu0 D_10pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":6352.81483372,"data":"[gpu0 D_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:227: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6352.814839181,"data":"[gpu0 D_10pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":6352.815818604,"data":"[gpu0 D_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:295: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6352.815838379,"data":"[gpu0 D_10pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":6352.815843117,"data":"[gpu0 D_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:368: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6352.815848043,"data":"[gpu0 D_10pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":6352.815852286,"data":"[gpu0 D_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:440: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6352.815857236,"data":"[gpu0 D_10pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":6352.815861418,"data":"[gpu0 D_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:520: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6352.815866117,"data":"[gpu0 D_10pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":6352.821008763,"data":"[gpu0 D_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:508: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6352.821026206,"data":"[gpu0 D_10pct]   @custom_fwd\n"}
+,{"stream_name":"stdout","time":6352.821031028,"data":"[gpu0 D_10pct] /usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:567: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":6352.821158998,"data":"[gpu0 D_10pct]   @custom_bwd\n"}
+,{"stream_name":"stdout","time":6352.828447379,"data":"[gpu0 D_10pct] Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":6352.828464407,"data":"[gpu0 D_10pct] Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":6353.578080581,"data":"[gpu0 D_10pct] [D_10pct] trainable 305,673 / 7,235,529 | 746 train videos | 46 steps/epoch\n"}
+,{"stream_name":"stdout","time":6357.408215877,"data":"[gpu1 full_10pct] ep  7 | loss 0.0632 | val MAE 8.37 RMSE 11.12 R2 0.183 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6358.858654094,"data":"[gpu0 D_10pct] /kaggle/working/src/train_lib.py:131: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stdout","time":6358.858688555,"data":"[gpu0 D_10pct]   scaler.step(opt); scaler.update(); sched.step(); ls.append(loss.item())\n"}
+,{"stream_name":"stdout","time":6398.829676204,"data":"[gpu1 full_10pct] ep  8 | loss 0.0628 | val MAE 8.32 RMSE 10.68 R2 0.247 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6402.592712517,"data":"[gpu0 D_10pct] ep  1 | loss 0.1608 | val MAE 9.00 RMSE 12.90 R2 -0.099 | 0.4 min | peak 2.48 GB\n"}
+,{"stream_name":"stdout","time":6440.110524204,"data":"[gpu1 full_10pct] ep  9 | loss 0.0581 | val MAE 8.71 RMSE 10.68 R2 0.246 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6445.956427596,"data":"[gpu0 D_10pct] ep  2 | loss 0.0783 | val MAE 9.12 RMSE 12.21 R2 0.016 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6481.418940446,"data":"[gpu1 full_10pct] ep 10 | loss 0.0522 | val MAE 7.90 RMSE 10.27 R2 0.303 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6489.716487335,"data":"[gpu0 D_10pct] ep  3 | loss 0.0688 | val MAE 8.37 RMSE 12.42 R2 -0.019 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6522.692886765,"data":"[gpu1 full_10pct] ep 11 | loss 0.0514 | val MAE 8.50 RMSE 11.70 R2 0.096 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6533.045054073,"data":"[gpu0 D_10pct] ep  4 | loss 0.0678 | val MAE 9.60 RMSE 11.99 R2 0.051 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6564.303413659,"data":"[gpu1 full_10pct] ep 12 | loss 0.0525 | val MAE 7.82 RMSE 11.32 R2 0.154 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6576.67512217,"data":"[gpu0 D_10pct] ep  5 | loss 0.0674 | val MAE 8.29 RMSE 11.56 R2 0.117 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6605.717101635,"data":"[gpu1 full_10pct] ep 13 | loss 0.0451 | val MAE 6.90 RMSE 9.66 R2 0.384 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6620.423905319,"data":"[gpu0 D_10pct] ep  6 | loss 0.0665 | val MAE 8.36 RMSE 11.67 R2 0.101 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6647.161303808,"data":"[gpu1 full_10pct] ep 14 | loss 0.0420 | val MAE 8.50 RMSE 11.28 R2 0.160 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6664.062922545,"data":"[gpu0 D_10pct] ep  7 | loss 0.0667 | val MAE 8.18 RMSE 11.73 R2 0.091 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6688.558028376,"data":"[gpu1 full_10pct] ep 15 | loss 0.0405 | val MAE 6.85 RMSE 9.05 R2 0.459 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6707.643881437,"data":"[gpu0 D_10pct] ep  8 | loss 0.0648 | val MAE 7.96 RMSE 11.35 R2 0.150 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6729.836882938,"data":"[gpu1 full_10pct] ep 16 | loss 0.0370 | val MAE 7.62 RMSE 9.54 R2 0.399 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6751.389638778,"data":"[gpu0 D_10pct] ep  9 | loss 0.0592 | val MAE 8.10 RMSE 11.27 R2 0.161 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6771.22443194,"data":"[gpu1 full_10pct] ep 17 | loss 0.0399 | val MAE 6.77 RMSE 8.91 R2 0.475 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6795.175528748,"data":"[gpu0 D_10pct] ep 10 | loss 0.0579 | val MAE 8.43 RMSE 10.46 R2 0.277 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6812.543127351,"data":"[gpu1 full_10pct] ep 18 | loss 0.0327 | val MAE 7.49 RMSE 9.51 R2 0.403 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6839.325555772,"data":"[gpu0 D_10pct] ep 11 | loss 0.0561 | val MAE 8.42 RMSE 11.52 R2 0.123 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6853.892011434,"data":"[gpu1 full_10pct] ep 19 | loss 0.0346 | val MAE 6.52 RMSE 8.69 R2 0.502 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6883.193953035,"data":"[gpu0 D_10pct] ep 12 | loss 0.0544 | val MAE 7.17 RMSE 9.65 R2 0.385 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6895.220433803,"data":"[gpu1 full_10pct] ep 20 | loss 0.0337 | val MAE 6.64 RMSE 8.87 R2 0.480 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6927.010934214,"data":"[gpu0 D_10pct] ep 13 | loss 0.0470 | val MAE 7.38 RMSE 10.47 R2 0.276 | 0.4 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6936.604782104,"data":"[gpu1 full_10pct] ep 21 | loss 0.0320 | val MAE 6.61 RMSE 8.87 R2 0.480 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":6970.897563097,"data":"[gpu0 D_10pct] ep 14 | loss 0.0447 | val MAE 7.95 RMSE 10.44 R2 0.280 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":6977.942654878,"data":"[gpu1 full_10pct] ep 22 | loss 0.0290 | val MAE 6.61 RMSE 8.88 R2 0.479 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":7014.784840136,"data":"[gpu0 D_10pct] ep 15 | loss 0.0445 | val MAE 7.04 RMSE 9.12 R2 0.451 | 0.4 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7019.19279968,"data":"[gpu1 full_10pct] ep 23 | loss 0.0291 | val MAE 6.55 RMSE 8.95 R2 0.471 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":7058.628794851,"data":"[gpu0 D_10pct] ep 16 | loss 0.0419 | val MAE 7.44 RMSE 9.59 R2 0.392 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7060.494406926,"data":"[gpu1 full_10pct] ep 24 | loss 0.0273 | val MAE 6.49 RMSE 8.66 R2 0.504 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":7101.720081,"data":"[gpu1 full_10pct] ep 25 | loss 0.0271 | val MAE 6.54 RMSE 8.73 R2 0.497 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":7102.468080788,"data":"[gpu0 D_10pct] ep 17 | loss 0.0407 | val MAE 6.78 RMSE 9.47 R2 0.408 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7142.864105412,"data":"[gpu1 full_10pct] ep 26 | loss 0.0243 | val MAE 6.52 RMSE 8.70 R2 0.500 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":7146.179876677,"data":"[gpu0 D_10pct] ep 18 | loss 0.0378 | val MAE 7.06 RMSE 9.21 R2 0.440 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7184.27570502,"data":"[gpu1 full_10pct] ep 27 | loss 0.0230 | val MAE 6.48 RMSE 8.70 R2 0.500 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":7189.750554018,"data":"[gpu0 D_10pct] ep 19 | loss 0.0355 | val MAE 6.93 RMSE 8.89 R2 0.478 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7225.789943659,"data":"[gpu1 full_10pct] ep 28 | loss 0.0257 | val MAE 6.48 RMSE 8.68 R2 0.502 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":7233.295788717,"data":"[gpu0 D_10pct] ep 20 | loss 0.0370 | val MAE 7.00 RMSE 9.17 R2 0.445 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7267.239911233,"data":"[gpu1 full_10pct] ep 29 | loss 0.0253 | val MAE 6.48 RMSE 8.65 R2 0.506 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":7276.877284415,"data":"[gpu0 D_10pct] ep 21 | loss 0.0352 | val MAE 6.46 RMSE 8.84 R2 0.484 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7308.533848165,"data":"[gpu1 full_10pct] ep 30 | loss 0.0250 | val MAE 6.48 RMSE 8.64 R2 0.507 | 0.3 min | peak 2.38 GB\n"}
+,{"stream_name":"stdout","time":7309.942384491,"data":"[gpu1] DONE full_10pct in 20.9 min -\u003e copied to /kaggle/working/out/full_10pct\n"}
+,{"stream_name":"stdout","time":7320.47775274,"data":"[gpu0 D_10pct] ep 22 | loss 0.0315 | val MAE 6.68 RMSE 9.25 R2 0.434 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7364.32549378,"data":"[gpu0 D_10pct] ep 23 | loss 0.0310 | val MAE 6.48 RMSE 8.67 R2 0.503 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7407.980656426,"data":"[gpu0 D_10pct] ep 24 | loss 0.0291 | val MAE 6.37 RMSE 8.77 R2 0.492 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7451.352228069,"data":"[gpu0 D_10pct] ep 25 | loss 0.0288 | val MAE 6.38 RMSE 8.83 R2 0.485 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7494.719631513,"data":"[gpu0 D_10pct] ep 26 | loss 0.0285 | val MAE 6.38 RMSE 8.61 R2 0.511 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7538.195817938,"data":"[gpu0 D_10pct] ep 27 | loss 0.0279 | val MAE 6.36 RMSE 8.60 R2 0.511 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7581.843091536,"data":"[gpu0 D_10pct] ep 28 | loss 0.0260 | val MAE 6.34 RMSE 8.67 R2 0.503 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7625.655730448,"data":"[gpu0 D_10pct] ep 29 | loss 0.0285 | val MAE 6.35 RMSE 8.60 R2 0.511 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7669.42230128,"data":"[gpu0 D_10pct] ep 30 | loss 0.0285 | val MAE 6.35 RMSE 8.60 R2 0.511 | 0.3 min | peak 2.28 GB\n"}
+,{"stream_name":"stdout","time":7670.701324031,"data":"[gpu0] DONE D_10pct in 22.0 min -\u003e copied to /kaggle/working/out/D_10pct\n"}
+,{"stream_name":"stdout","time":7670.708816358,"data":"deleted /kaggle/working/runs/full_25pct/last.pt\n"}
+,{"stream_name":"stdout","time":7670.711547333,"data":"deleted /kaggle/working/runs/D_25pct/last.pt\n"}
+,{"stream_name":"stdout","time":7670.717805854,"data":"deleted /kaggle/working/runs/full_10pct/last.pt\n"}
+,{"stream_name":"stdout","time":7670.720448888,"data":"deleted /kaggle/working/runs/D_50pct/last.pt\n"}
+,{"stream_name":"stdout","time":7670.723245421,"data":"deleted /kaggle/working/runs/D_10pct/last.pt\n"}
+,{"stream_name":"stdout","time":7670.729016864,"data":"deleted /kaggle/working/runs/full_50pct/last.pt\n"}
+,{"stream_name":"stdout","time":7670.731326892,"data":"D_10pct      trainable    305,673 | best val MAE 6.338 | best ep 28 | epochs 30 | finished True\n"}
+,{"stream_name":"stdout","time":7670.731348071,"data":"D_25pct      trainable    305,673 | best val MAE 5.262 | best ep 28 | epochs 30 | finished True\n"}
+,{"stream_name":"stdout","time":7670.731355012,"data":"D_50pct      trainable    305,673 | best val MAE 4.649 | best ep 22 | epochs 30 | finished True\n"}
+,{"stream_name":"stdout","time":7670.73136125,"data":"full_10pct   trainable  6,930,049 | best val MAE 6.478 | best ep 29 | epochs 30 | finished True\n"}
+,{"stream_name":"stdout","time":7670.731366129,"data":"full_25pct   trainable  6,930,049 | best val MAE 5.188 | best ep 30 | epochs 30 | finished True\n"}
+,{"stream_name":"stdout","time":7670.731371023,"data":"full_50pct   trainable  6,930,049 | best val MAE 4.553 | best ep 24 | epochs 30 | finished True\n"}
+,{"stream_name":"stderr","time":7673.018393394,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7673.018425386,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7673.307199563,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7673.307247421,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7674.144727252,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7675.256641743,"data":"[NbConvertApp] Writing 340579 bytes to __results__.html\n"}
+]

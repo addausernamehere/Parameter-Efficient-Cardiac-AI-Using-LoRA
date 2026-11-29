@@ -1,0 +1,14 @@
+\begin{tabular}{lcrcc}
+\toprule
+LoRA placed on & Rank & Trainable & Test MAE & Test $R^2$ \\
+\midrule
+\texttt{in\_proj} only & 13 & 299,713 & 4.56 & 0.750 \\
+\texttt{out\_proj} only & 22 & 304,321 & 4.63 & 0.741 \\
+\texttt{in\_proj} + \texttt{out\_proj} (A) & 8 & 295,105 & 4.62 & 0.742 \\
+all except the \texttt{dt} layers & 5 & 287,233 & 4.51 & 0.753 \\
+all six layers, same rank (C) & 4 & 305,857 & 4.56 & 0.746 \\
+all six layers, importance-based rank (D) & 1--6 & 305,673 & 4.54 & 0.749 \\
+state-space layers only (B) & 8 & 316,609 & 4.96 & 0.701 \\
+\texttt{x\_proj} + \texttt{x\_proj\_b} only & 15 & 308,353 & 5.71 & 0.591 \\
+\bottomrule
+\end{tabular}

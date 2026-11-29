@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Reduced training data (nested subsets, seed 0, 30 epochs, early stopping off for both methods). Validation set is always the full one.}
+\label{tab:reduced}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrlcccr}
+\toprule
+Data & Videos & Method & Val MAE & Test MAE (95\% CI) & Test $R^2$ & Time (min) \\
+\midrule
+10\% & 746 & full fine-tuning & 6.48 & 6.34 (6.01--6.64) & 0.500 & 10.2 \\
+10\% & 746 & LoRA D & 6.34 & 6.38 (6.07--6.72) & 0.488 & 10.5 \\
+\midrule
+25\% & 1{,}866 & full fine-tuning & 5.19 & 5.35 (5.08--5.62) & 0.648 & 25.6 \\
+25\% & 1{,}866 & LoRA D & 5.26 & 5.53 (5.25--5.81) & 0.620 & 26.5 \\
+\midrule
+50\% & 3{,}732 & full fine-tuning & 4.55 & 4.82 (4.59--5.05) & 0.726 & 55.2 \\
+50\% & 3{,}732 & LoRA D & 4.65 & 4.95 (4.71--5.19) & 0.701 & 52.8 \\
+\midrule
+100\% & 7,465 & full fine-tuning & 4.21 & 4.46 (4.24--4.68) & 0.758 & 107.3 \\
+100\% & 7,465 & LoRA D & 4.30 & 4.54 (4.32--4.76) & 0.749 & 104.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

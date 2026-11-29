@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Paired bootstrap of the test MAE difference between two models on the same videos (2,000 resamples). Negative means the first model is better.}
+\label{tab:paired}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcc}
+\toprule
+A & B & MAE(A)$-$MAE(B) & 95\% CI \\
+\midrule
+LoRA D importance & Full fine-tuning & +0.084 & -0.044 to +0.209 \\
+LoRA C uniform r4 & Full fine-tuning & +0.100 & -0.036 to +0.238 \\
+LoRA D importance & LoRA C uniform r4 & -0.016 & -0.136 to +0.106 \\
+Rank r8 & Full fine-tuning & +0.092 & -0.040 to +0.224 \\
+Rank r8 & LoRA C uniform r4 & -0.009 & -0.134 to +0.122 \\
+Rank r16 & Rank r8 & +0.058 & -0.056 to +0.172 \\
+Place x\_proj+x\_proj\_b r15 & LoRA C uniform r4 & +1.151$^{*}$ & +0.925 to +1.365 \\
+LoRA D 10\% data & Full FT 10\% data & +0.044 & -0.142 to +0.236 \\
+LoRA D 25\% data & Full FT 25\% data & +0.174$^{*}$ & +0.002 to +0.360 \\
+LoRA D 50\% data & Full FT 50\% data & +0.133 & -0.023 to +0.290 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize $^{*}$ interval excludes zero.}
+\end{table}

@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Additional test-set metrics. Left: agreement (share of videos within 5 EF points, Spearman $\rho$, bias, 95\% limits of agreement of predicted minus true EF, and calibration slope of prediction on truth). Right: detection of reduced EF (true EF $\le 40\%$, 12.5\% of test videos): accuracy, precision, recall, F1, AUC. Precision and F1 of the head-only model are undefined because it never predicts EF $\le 40\%$.}
+\label{tab:extra}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lccccc|ccccc}
+\toprule
+Model & Within 5 & $\rho$ & Bias & Limits of agreement & Slope & Acc. & Prec. & Recall & F1 & AUC \\
+\midrule
+Head-only & 0.473 & 0.327 & +3.06 & -19.5 to +25.7 & 0.078 & 0.875 & -- & 0.000 & -- & 0.762 \\
+Full fine-tuning & 0.665 & 0.778 & +0.46 & -11.3 to +12.2 & 0.780 & 0.948 & 0.846 & 0.719 & 0.777 & 0.972 \\
+LoRA B & 0.633 & 0.731 & +0.80 & -12.2 to +13.8 & 0.707 & 0.943 & 0.832 & 0.681 & 0.749 & 0.961 \\
+LoRA C & 0.666 & 0.763 & +0.51 & -11.5 to +12.6 & 0.761 & 0.948 & 0.851 & 0.713 & 0.776 & 0.966 \\
+LoRA r8 (uniform) & 0.655 & 0.771 & +0.57 & -11.4 to +12.5 & 0.744 & 0.944 & 0.828 & 0.694 & 0.755 & 0.969 \\
+\textbf{LoRA D (ours)} & 0.648 & 0.771 & +0.53 & -11.4 to +12.5 & 0.747 & 0.944 & 0.861 & 0.656 & 0.745 & 0.971 \\
+\bottomrule
+\end{tabular}
+\end{table*}

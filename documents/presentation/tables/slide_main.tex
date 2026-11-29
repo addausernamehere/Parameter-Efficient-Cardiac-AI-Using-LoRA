@@ -1,0 +1,12 @@
+\begin{tabular}{lrrcccc}
+\toprule
+Model & Trainable & Ratio (\%) & MAE & RMSE & $R^2$ & Pearson \\
+\midrule
+Head-only & 193 & 0.003 & 8.21 & 11.92 & 0.049 & 0.370 \\
+Full fine-tuning & 6,930,049 & 100.00 & 4.46 & 6.02 & 0.758 & 0.872 \\
+LoRA A & 295,105 & 4.26 & 4.62 & 6.21 & 0.742 & 0.862 \\
+LoRA B & 316,609 & 4.57 & 4.96 & 6.68 & 0.701 & 0.840 \\
+LoRA C & 305,857 & 4.41 & 4.56 & 6.17 & 0.746 & 0.865 \\
+\textbf{LoRA D} & \textbf{305,673} & \textbf{4.41} & \textbf{4.54} & \textbf{6.13} & \textbf{0.749} & \textbf{0.866} \\
+\bottomrule
+\end{tabular}

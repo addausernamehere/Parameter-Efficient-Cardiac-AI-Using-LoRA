@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Placement study at about 300\,k trainable parameters. The ``all but dt'' run is 6\% below the budget of C (the closest integer rank; $r=6$ would give 344,448). ``Layers'' counts adapted layers.}
+\label{tab:place}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcrrccc}
+\toprule
+Placement & $r$ & Layers & Trainable & Val MAE & Test MAE (95\% CI) & Test $R^2$ \\
+\midrule
+\texttt{in\_proj} & 13 & 24 & 299{,}713 & 4.39 & 4.56 (4.36--4.80) & 0.750 \\
+\texttt{out\_proj} & 22 & 24 & 304{,}321 & 4.43 & 4.63 (4.41--4.85) & 0.741 \\
+in + out (A) & 8 & 48 & 295{,}105 & 4.39 & 4.62 (4.39--4.84) & 0.742 \\
+all but \texttt{dt\_proj} (4 types) & 5 & 96 & 287{,}233 & 4.40 & 4.51 (4.29--4.73) & 0.753 \\
+all six, uniform (C) & 4 & 144 & 305{,}857 & 4.32 & 4.56 (4.33--4.78) & 0.746 \\
+\textbf{all six, importance (D)} & 1--6 & 144 & 305{,}673 & 4.30 & 4.54 (4.32--4.76) & 0.749 \\
+SSM only (B) & 8 & 96 & 316{,}609 & 4.69 & 4.96 (4.71--5.21) & 0.701 \\
+\texttt{x\_proj} + \texttt{x\_proj\_b} & 15 & 48 & 308{,}353 & 5.67 & 5.71 (5.40--6.01) & 0.591 \\
+\bottomrule
+\end{tabular}
+\end{table}

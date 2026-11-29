@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Clips averaged per video, chosen on the validation set only. $K^{*}=2$ by the rule fixed beforehand: the smallest $K$ whose next larger $K$ lowers the mean MAE of the two models by less than 0.02.}
+\label{tab:clips}
+\footnotesize
+\begin{tabular}{rccc}
+\toprule
+$K$ & Full fine-tuning & LoRA D & Mean \\
+\midrule
+1 & 4.385 & 4.491 & 4.438 \\
+2 & 4.206 & 4.297 & 4.251 \\
+4 & 4.206 & 4.293 & 4.249 \\
+8 & 4.221 & 4.309 & 4.265 \\
+16 & 4.219 & 4.313 & 4.266 \\
+\bottomrule
+\end{tabular}
+\end{table}

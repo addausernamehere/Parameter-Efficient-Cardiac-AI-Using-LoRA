@@ -1,0 +1,322 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+% TODO: replace the author block below with the real names, institution and e-mail addresses.
+\title{Parameter-Efficient Cardiac AI Using LoRA: Importance-Guided Adaptation of VideoMamba for Ejection Fraction Prediction}
+\author{
+\IEEEauthorblockN{Member 1, Member 2, Member 3}
+\IEEEauthorblockA{Department / Programme, Institution Name\\
+City, Country\\
+member1@example.com, member2@example.com, member3@example.com}
+}
+\maketitle
+\begin{abstract}
+Predicting the left-ventricular ejection fraction (EF) directly from echocardiography videos normally means fine-tuning every weight of a video network. We adapt a pretrained VideoMamba-Tiny (6.93\,M parameters) to EF regression on EchoNet-Dynamic with low-rank adaptation (LoRA) and compare it with full fine-tuning and head-only training under one protocol. LoRA is applied to all six projection layers of every Mamba block through a weight parametrisation that works with the fused Mamba kernel. Our contribution is importance-guided rank allocation (variant D): the rank of each layer is proportional to how much that layer changed during full fine-tuning, under the same budget as a uniform allocation. On the official test set, full fine-tuning reaches an MAE of 4.46 EF points ($R^2=0.758$) and LoRA D reaches 4.54 ($R^2=0.749$) while training 305,673 parameters (4.41\,\% of the model) and storing a 1.24\,MB checkpoint instead of 26.56\,MB. The 0.08-point gap is not statistically significant (paired bootstrap 95\,\% interval $-0.04$ to $+0.21$). After merging, LoRA predicts as fast as the fully fine-tuned model (34.2 versus 34.9\,ms per video), whereas training time and peak GPU memory fall by only 2.5\,\% and 1.1\,\%, because gradients still pass through the frozen backbone. We also report a rank study, a placement study at equal parameter count, head-only training, Pearson correlation and Bland--Altman analysis, reduced training data, and the detection of reduced EF. The advantage of D over uniform ranks lies within the noise of a single run, and all results come from a single training seed.
+\end{abstract}
+\begin{IEEEkeywords}
+low-rank adaptation, VideoMamba, ejection fraction, echocardiography, parameter-efficient fine-tuning, state-space models
+\end{IEEEkeywords}
+
+\section{Introduction}
+The left-ventricular ejection fraction (EF), the share of blood the left ventricle ejects with each beat, is the main number clinicians use to judge how well the heart pumps. Measuring it from an ultrasound video needs an expert to trace the ventricle at two moments of the heartbeat, which is slow and varies between observers. Deep networks can regress EF directly from the video and reach errors of about 4.2 to 5.4 EF points on the EchoNet-Dynamic data set \cite{ouyang2019echonet,ouyang2020video}.
+
+The usual way to build such a model is to take a network pretrained on other videos and update all of its weights (full fine-tuning). This needs a full copy of the model for every task or hospital, and optimizer state for every weight during training. Low-rank adaptation (LoRA) \cite{hu2021lora} freezes the pretrained weights and learns the change of each selected weight matrix as the product of two small matrices, so only a small number of parameters is trained and stored.
+
+LoRA was introduced for the attention layers of Transformers. Where to place it in a state-space block, and how much rank each layer should receive, are open questions. In this work we adapt a pretrained VideoMamba-Tiny \cite{li2024videomamba}, built from Mamba blocks \cite{gu2023mamba}, to EF prediction and study these questions. Our contributions are:
+\begin{itemize}
+\item A LoRA implementation for the six projection layers of a Mamba mixer (\texttt{in\_proj}, \texttt{x\_proj}, \texttt{dt\_proj}, \texttt{x\_proj\_b}, \texttt{dt\_proj\_b}, \texttt{out\_proj}) as a weight parametrisation that is compatible with the fused Mamba kernel, and whose merged model reproduces the unmerged predictions exactly.
+\item \emph{Importance-guided rank allocation} (variant D): the rank of every layer is set in proportion to the Frobenius norm of the weight change that full fine-tuning produced in that layer, under a fixed total budget.
+\item A single comparison of full fine-tuning, head-only training and LoRA on the official test set, with trainable parameters, training time, GPU memory, inference time after merging and storage size.
+\item A rank study, a placement study at equal parameter count, reduced-data experiments (10, 25 and 50\,\%), Bland--Altman and correlation analysis, and the detection of reduced EF, each with bootstrap confidence intervals.
+\end{itemize}
+
+\section{Related Work}
+\textbf{EF from echocardiography.} EchoNet-Dynamic \cite{ouyang2019echonet,ouyang2020video} provides 10,030 apical four-chamber videos with EF, end-systolic and end-diastolic volumes and expert tracings. The authors regress EF with 3D convolutional networks. Table~\ref{tab:published} lists their published test results: an R3D network on 16-frame clips reaches an MAE of 5.44, and R(2+1)D and R3D on 32-frame clips reach 4.22. We use these only as reference values. The reference for our LoRA models is our own full fine-tuning baseline.
+
+\textbf{State-space video models.} Mamba \cite{gu2023mamba} replaces attention by a selective state-space model whose cost grows linearly with sequence length. VideoMamba \cite{li2024videomamba} builds a video backbone from bidirectional Mamba blocks. Linear cost allows clips that cover a full heartbeat, and the blocks consist mostly of linear projections, the layer type LoRA was designed for.
+
+\textbf{LoRA.} LoRA \cite{hu2021lora} keeps the pretrained weight $W_0$ frozen and learns $W'=W_0+\frac{\alpha}{r}BA$ with $B\in\mathbb{R}^{d\times r}$, $A\in\mathbb{R}^{r\times k}$ and $r\ll\min(d,k)$ (Fig.~\ref{fig:lora}). The original study placed it on attention weights of language models and reported large savings in trainable parameters and about a threefold reduction of GPU memory.
+
+\textbf{Gap.} We are not aware of a study of where to place LoRA inside a Mamba mixer, or how to distribute rank across its layers, for an echocardiography regression task. This work addresses that gap.
+
+\begin{table}[t]
+\centering
+\caption{Published EF results on the EchoNet-Dynamic test set, all parameters trained \cite{ouyang2019echonet,ouyang2020video}. Reference values only.}
+\label{tab:published}
+\footnotesize
+\begin{tabular}{llccc}
+\toprule
+Model & Clip & MAE & RMSE & $R^2$ \\
+\midrule
+R3D \cite{ouyang2019echonet} & 16 frames, 1 in 4 & 5.44 & 6.16 & 0.71 \\
+R(2+1)D \cite{ouyang2020video} & 32 frames, 1 in 2 & 4.22 & 5.56 & 0.79 \\
+R3D \cite{ouyang2020video} & 32 frames, 1 in 2 & 4.22 & 5.62 & 0.79 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Problem Statement and Objectives}
+\textbf{Task.} Given an echocardiography video, predict its EF as one number (direct video regression; no segmentation and no volume calculation). Both methods start from the same pretrained backbone, use the same regression head, the same clips and the official split, and differ only in which parameters are trained.
+
+\textbf{Objectives.}
+\begin{enumerate}
+\item Train a full fine-tuning baseline and a head-only baseline.
+\item Train a LoRA-adapted model with a clearly stated innovation and reach an MAE comparable to full fine-tuning with a small fraction of the trainable parameters.
+\item Report, for both methods in one test-set table: MAE, RMSE, $R^2$, trainable parameters and their ratio, training time per epoch and in total, peak GPU memory, inference time after merging, and storage size.
+\item Plot MAE against the number of trainable parameters.
+\item Study the rank ($r=1,2,4,8,16,32$), the placement of LoRA at equal parameter count, and reduced training data (10, 25, 50\,\%).
+\item Add Pearson correlation, Bland--Altman analysis and further metrics, each with a justification.
+\end{enumerate}
+\textbf{Scope and assumptions.} Videos are used at 112$\times$112 pixels and in grey scale. Only the official split is used, and the test set is evaluated once at the end. Decisions use the validation set only.
+
+\section{Proposed Methodology}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_pipeline.pdf}
+\caption{Workflow. A 16-frame grey clip is replicated to three channels and passed through VideoMamba-Tiny; the pooled feature goes to a new linear head that outputs the EF. Full fine-tuning trains everything; LoRA freezes the backbone and trains adapters plus the head.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Data and Preprocessing}
+We use the 10,030 EchoNet-Dynamic videos with the official split given in the \texttt{Split} column: 7,465 training, 1,288 validation and 1,277 test videos \cite{ouyang2020video}. The test set was not used for any decision.
+
+Each video was decoded once to grey scale with OpenCV, because some videos carry coloured annotation pixels (4.2\,\% of pixels differ between channels). Frames are 112$\times$112, and every second frame is stored (887,858 frames in total). A model input is a clip of 16 stored frames spaced by two stored frames, i.e. every fourth original frame. A clip of this kind spans about 62 original frames, roughly 1.2 seconds, which is about one heartbeat. Training draws a random clip from each video every time. 51 videos (33 training, 9 validation, 9 test) have fewer than 31 stored frames; they use a spacing of one stored frame (every second original frame), and the last frame is repeated if fewer than 16 are available (three videos have fewer than 16 stored frames).
+
+\textbf{How grey clips are given to the backbone.} The pretrained weights come from natural colour videos. We normalise each clip with the mean and standard deviation of the training set (0.129 and 0.196) and replicate the grey channel to three channels. The positional embedding is interpolated bicubically to 112 pixels and the temporal embedding to 16 frames. The target is EF$/100$.
+
+\textbf{Augmentation} (training only, on the GPU): random translation of up to 6 pixels and a brightness gain between 0.85 and 1.15. We use no flips, because they would mirror the anatomy of the heart. Validation and test use evenly spaced clips whose predictions are averaged.
+
+\subsection{Backbone, Head and Baselines}
+Figure~\ref{fig:pipeline} shows the workflow. The backbone is VideoMamba-Tiny with 24 bidirectional Mamba blocks of width 192 and 6.93\,M parameters, pretrained on Kinetics-400 (16 frames, 224 pixels). A new linear head $192\to1$ with 193 parameters (bias initialised at 0.5575, close to the mean training EF) turns the pooled feature into the EF. The head is trained in every method and counted in every parameter total.
+Table~\ref{tab:methods} lists what each method trains. Full fine-tuning is the standard way to adapt a model; it is accurate but needs every weight updated and saved, and it is our baseline. Head-only training shows how much the pretrained features give on their own and is the lower bound.
+\begin{table}[t]
+\centering
+\caption{What each method trains.}
+\label{tab:methods}
+\footnotesize
+\begin{tabular}{@{}p{2.3cm}p{3.5cm}r@{}}
+\toprule
+Method & What is trained & Trainable parameters \\
+\midrule
+Full fine-tuning & every weight of the backbone plus the head & 6,930,049 (100\,\%) \\
+Head-only & only the head; backbone frozen & 193 \\
+LoRA & small adapters in the backbone plus the head; original weights frozen & about 300\,k (4.4\,\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{LoRA Implementation}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\columnwidth]{figures/fig_lora.pdf}
+\caption{LoRA: the frozen weight $W_0$ is complemented by the product of two small trainable matrices.}
+\label{fig:lora}
+\end{figure}
+For a layer with weight $W_0\in\mathbb{R}^{d\times k}$ we use $W'=W_0+\frac{\alpha}{r}BA$ with $\alpha/r=2$, $A$ initialised with Kaiming-uniform values and $B=0$, so training starts from the pretrained model (Fig.~\ref{fig:lora}). The update is implemented as a parametrisation of the weight, computed in fp32. Layers therefore keep their original forward pass, which lets LoRA work with the fused Mamba kernel. After training the product is added into the weight; we verified that the merged and the unmerged model give identical predictions (Section~\ref{sec:infer}). Only the LoRA matrices and the head receive gradients, and the saved checkpoint contains only these tensors.
+
+\subsection{Where LoRA Is Placed}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_mamba_block.pdf}
+\caption{One Mamba mixer of VideoMamba-Tiny. The six blue projection layers are the candidates for LoRA, 144 layers in the 24 blocks.}
+\label{fig:block}
+\end{figure*}
+A Mamba mixer contains six linear projection layers (Fig.~\ref{fig:block}, Table~\ref{tab:layers}): \texttt{in\_proj} expands the input and splits it into a signal and a gate, \texttt{x\_proj} and \texttt{dt\_proj} produce the state-space parameters of the forward branch, \texttt{x\_proj\_b} and \texttt{dt\_proj\_b} do the same for the backward branch, and \texttt{out\_proj} maps back to the model width. The rank of \texttt{dt\_proj} and \texttt{dt\_proj\_b} cannot exceed their input width of 12. \texttt{in\_proj} and \texttt{out\_proj} are the main layers that move features into and out of the block; \texttt{x\_proj}, \texttt{dt\_proj} and their backward copies control the state-space part. We compare four designs of about 300\,k trainable parameters each, so that the comparison is fair (Table~\ref{tab:variants}).
+\begin{table}[t]
+\centering
+\caption{The four LoRA variants.}
+\label{tab:variants}
+\footnotesize
+\begin{tabular}{@{}c p{3.1cm} p{1.9cm} r@{}}
+\toprule
+Variant & LoRA placed on & Rank & Trainable \\
+\midrule
+A & \texttt{in\_proj}, \texttt{out\_proj} & 8, same in every layer & 295,105 \\
+B & state-space layers only (\texttt{x\_proj}, \texttt{dt\_proj}, both directions) & 8, same in every layer & 316,609 \\
+C & all six layers & 4, same in every layer & 305,857 \\
+D & all six layers & 1 to 6, set by importance & 305,673 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\input{tables/tab_layers}
+
+\subsection{Innovation: Importance-Guided Rank Allocation}
+A uniform rank gives a 192$\to$768 projection and a 12$\to$384 step-size projection the same capacity, although they probably need very different amounts of adaptation. Variant D measures the need directly. After full fine-tuning, we compute for every one of the 144 layers $l$ the score
+\begin{equation}
+s_l=\left\lVert W_l^{\text{fine-tuned}}-W_l^{\text{pretrained}}\right\rVert_F ,
+\end{equation}
+and set the rank $r_l\propto s_l$, rounded to integers with a floor of 1 and a cap of 32 (12 for the step-size layers). The proportionality constant is chosen so that the LoRA parameter budget matches variant C (305,480 versus 305,664). The scores use no test data. Figure~\ref{fig:rankmap} shows the result: \texttt{out\_proj} (mean rank 5.2) and \texttt{in\_proj} (4.8) receive the most rank, the step-size layers \texttt{dt\_proj} and \texttt{dt\_proj\_b} (2.2 and 2.1) the least, and early blocks receive more than late ones (mean rank 4.4 at the start falling to 3.2 at the end).
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_rank_map.pdf}
+\caption{Ranks assigned by importance-guided allocation (variant D) to each layer, and the mean rank per layer type.}
+\label{fig:rankmap}
+\end{figure*}
+
+\subsection{Training Protocol}
+All runs use AdamW, smooth L1 loss ($\beta=0.05$), batch size 16, a cosine schedule with one warm-up epoch, gradient clipping at 1.0, drop-path 0.1 and at most 30 epochs, in fp16 autocast with a gradient scaler (two Tesla T4 GPUs on Kaggle; the Mamba kernels were compiled for this GPU). Weight decay is 0.05 for full fine-tuning and 0 for LoRA and head-only. The checkpoint with the lowest validation MAE is kept. Full fine-tuning used early stopping with a patience of 6 epochs after at least 10 epochs, which never triggered. LoRA runs used no early stopping. Every run uses seed 0.
+
+\textbf{Learning rates} were chosen on the validation set (Table~\ref{tab:lr}): $10^{-4}$ for full fine-tuning and head-only, and $10^{-3}$ for LoRA (selected with a short search on 25\,\% of the data for 6 epochs). A sanity check confirmed the pipeline: the model memorised 32 training videos (error 1.39).
+\input{tables/tab_lr}
+
+\subsection{Evaluation Protocol}
+The test set was evaluated once for each final model. Predictions are averaged over $K$ evenly spaced clips; $K$ was selected on the validation set before any test evaluation (Section~\ref{sec:clips}). Before the test pass we reloaded all 21 saved checkpoints (rebuilding the LoRA layers and, for D, the rank map) and confirmed that each reproduces its recorded validation MAE to within 0.001. We report MAE, RMSE, $R^2$ and Pearson correlation, with 95\,\% bootstrap intervals over videos and paired bootstraps for differences between models.
+
+\section{Experiments and Results}
+\subsection{Main Comparison}
+Table~\ref{tab:main} is the single comparison table on the test set. Full fine-tuning reaches an MAE of 4.46 (95\,\% interval 4.24 to 4.68), RMSE 6.02 and $R^2=0.758$. The proposed LoRA D reaches 4.54 (4.32 to 4.76), RMSE 6.13 and $R^2=0.749$ with 305,673 trainable parameters, 4.41\,\% of the 6,930,049 of full fine-tuning (22.7 times fewer), and a 1.24\,MB checkpoint against 26.56\,MB (21.4 times smaller). Head-only training, with 193 parameters, reaches only 8.21 ($R^2=0.049$): the frozen features alone are not enough, and most of the result comes from adaptation (on the validation set, predicting the training mean gives 9.18).
+
+Our full fine-tuning baseline (4.46) is slightly above the published R(2+1)D and R3D result with 32-frame clips (4.22, Table~\ref{tab:published}), which cover the same time span with twice as many frames; it is better than the published R3D with the same 16-frame sampling (5.44). The training recipes differ, so the comparison is only indicative.
+
+The gap between LoRA D and full fine-tuning is 0.08 MAE points. The paired bootstrap (Table~\ref{tab:paired}) gives $-0.04$ to $+0.21$, so the two are statistically indistinguishable on this test set. The same holds for C ($+0.10$, interval $-0.04$ to $+0.24$).
+
+\input{tables/tab_main}
+
+\textbf{Training time and GPU memory.} Training time per epoch falls only from 3.58 to 3.49 minutes (2.5\,\%) and peak memory from 2.51 to 2.48\,GB (1.1\,\%) with D. This is expected: gradients still flow through the frozen backbone, so activations must be stored. Larger savings appear only when adapters avoid some layers (B and the \texttt{x\_proj} placement need 2.14\,GB, 15\,\% less than full fine-tuning). We think this is because the activations around the unadapted \texttt{in\_proj} and \texttt{out\_proj} no longer have to be kept, but we did not profile it. The head-only model needs 1.03 minutes per epoch and 0.39\,GB. The training times come from runs that shared one machine and, in the first epoch, a cold data cache; we regard them as approximate.
+
+\subsection{Adaptation Efficiency}
+Figure~\ref{fig:efficiency} plots test MAE against the number of trainable parameters. The LoRA models with rank 2 or more on all six layer types, and the placements on the input and output projections, lie within the interval of full fine-tuning (test MAE 4.49 to 4.67) with 2 to 30\,\% of its parameters. Rank 1 (1.1\,\% of the parameters) gives 4.80, just above it. Head-only training, with 193 parameters, is far above. The step from head-only to 76,609 trainable parameters (rank 1) closes 91\,\% of the gap between head-only training and full fine-tuning.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_mae_vs_params.pdf}
+\caption{Adaptation efficiency: test MAE against trainable parameters (logarithmic axis). Bars are 95\,\% bootstrap intervals; the orange band is the interval of full fine-tuning.}
+\label{fig:efficiency}
+\end{figure}
+
+\subsection{Rank Study}
+In the rank study LoRA is placed on all six layer types in every block with the same rank in each layer. The rank $r$ is the width of the two small matrices $A$ and $B$; it can be read as the number of directions in which the adapter may change a weight. A larger rank gives the adapter more freedom but adds parameters: every unit of rank adds 76,416 trainable parameters over the 144 layers (Table~\ref{tab:layers}). Table~\ref{tab:rank} and Fig.~\ref{fig:rankplace} (left) show MAE falling from rank 1 (test 4.80, validation 4.48) to rank 8 (4.55, 4.25), and flattening above: ranks 16 and 32 are no better than 8 on the validation set. Differences between neighbouring ranks of 4 and above lie within the noise of a single run (about 0.1); only the step from rank 1 or 2 to rank 8 is clearly larger. The test curve is noisier than the validation curve (rank 16 is worse than 8). Rank 32 diverged at the learning rate $10^{-3}$ (Section~\ref{sec:stability}) and was rerun at $5\times10^{-4}$; this breaks the identical-learning-rate protocol for that one point. The learning-rate search favoured $10^{-3}$ over $5\times10^{-4}$ at 25\,\% data, so the rank 32 result may slightly understate its potential.
+\input{tables/tab_rank}
+
+\subsection{Placement Study}
+In the placement study every design has about 300\,k trainable parameters (the rank is adjusted to keep the budget equal), so any difference in accuracy comes from where the adapter sits and not from how large it is. Table~\ref{tab:place} and Fig.~\ref{fig:rankplace} (right) compare the placements. Putting adapters only on \texttt{in\_proj}, only on \texttt{out\_proj}, on both, or on all but the step-size layers gives test MAEs of 4.51 to 4.63, indistinguishable from each other. Adapters on all six layer types (C: 4.56, D: 4.54) are no better on the test set, although they were about 0.1 better on validation (4.32 and 4.30 against 4.39 to 4.43). Two placements are clearly worse: the state-space projections alone (B, 4.96) and, even more, \texttt{x\_proj} with \texttt{x\_proj\_b} (5.71; paired difference to C $+1.15$, interval $+0.93$ to $+1.37$, Table~\ref{tab:paired}). The state-space side projections therefore carry little adaptation capacity on their own, whereas the input and output projections carry most of it. The all-but-\texttt{dt} run has 6\,\% fewer parameters than the others, because the closest integer rank (5) was used.
+\input{tables/tab_place}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_rank_placement.pdf}
+\caption{Rank study (left) and placement study (right). Error bars are 95\,\% bootstrap intervals on the test set; the orange line is full fine-tuning.}
+\label{fig:rankplace}
+\end{figure*}
+
+\subsection{Head-Only Training}
+With the backbone frozen and only the 193-parameter head trained, the test MAE is 8.21 ($R^2=0.049$, Pearson 0.370), barely better than the constant prediction. This confirms that the pretrained natural-video features do not carry EF information in a linearly readable form, and that the gain of the other models comes from adapting the backbone. Head-only training never predicts an EF of 40\,\% or lower (Table~\ref{tab:extra}).
+
+\subsection{Pearson Correlation and Bland--Altman Analysis}
+In the scatter plot (Fig.~\ref{fig:scatter}) each dot is one test video, with its true EF on the horizontal axis and the predicted EF on the vertical axis; dots on the diagonal are perfect predictions, and the Pearson correlation measures how closely the dots follow a straight line (1 is perfect). A Bland--Altman plot (Fig.~\ref{fig:ba}) checks how well two measurements agree: each dot is a video, the horizontal axis is the average of the true and predicted EF and the vertical axis is their difference. The mean difference is the bias, and the interval of $\pm1.96$ standard deviations around it, the limits of agreement, contains about 95\,\% of the differences. Figure~\ref{fig:scatter} shows predicted against true EF on the test set. The Pearson correlation is 0.872 for full fine-tuning and 0.866 for LoRA D. Both models follow the diagonal but compress the range: slopes of the prediction on the truth are 0.78 and 0.75, so low EFs are overestimated and high EFs underestimated (regression to the mean). Figure~\ref{fig:ba} shows the Bland--Altman plots. The mean bias is $+0.46$ points for full fine-tuning and $+0.53$ for LoRA D, with 95\,\% limits of agreement of $-11.3$ to $+12.2$ and $-11.4$ to $+12.5$. The two models agree with the reference about equally well, and 66.5\,\% and 64.8\,\% of the predictions lie within 5 points of the truth.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_scatter.pdf}
+\caption{Predicted against true EF on the 1,277 test videos. Dashed lines mark the 40\,\% threshold for reduced EF.}
+\label{fig:scatter}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_bland_altman.pdf}
+\caption{Bland--Altman plots on the test set. Solid line: mean bias. Dashed lines: 95\,\% limits of agreement.}
+\label{fig:ba}
+\end{figure*}
+
+\subsection{Storage Size and Inference Time}
+\label{sec:infer}
+Merging $BA$ into $W_0$ gives a model of the original size. We checked that the merged model gives exactly the same predictions: the largest difference over 100 videos was 0.0000 EF points for every LoRA model. Figure~\ref{fig:resources} and Table~\ref{tab:infer} give the costs. After merging, every LoRA model predicts one video (two clips) in 34 to 37\,ms on a T4, the same as the fully fine-tuned model (34.9\,ms); differences of a few milliseconds between merged models are measurement noise. With separate adapters the models are slower, and the more layers carry adapters the slower they get (37 to 38\,ms for 24 adapted layers, 51 to 53\,ms for 144), because every adapted layer rebuilds its weight at every forward pass. The saved parameters are the real gain in storage: 1.24\,MB for C and D against 26.56\,MB for the full model, and 0.37\,MB for rank 1.
+\input{tables/tab_infer}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_resources.pdf}
+\caption{Resource comparison. Orange: full fine-tuning; blue: LoRA D (ours); dark grey: other LoRA variants; light grey: head-only. In the third panel the hatched bars keep the adapters separate and the solid bars have them merged into the weights.}
+\label{fig:resources}
+\end{figure*}
+
+\subsection{Reduced Training Data}
+Table~\ref{tab:reduced} and Fig.~\ref{fig:reduced} train both methods on nested subsets of 10, 25 and 50\,\% of the training videos, with the same protocol and 30 epochs each. Both degrade smoothly as data shrinks, from about 4.5 (100\,\%) to 6.3 (10\,\%). LoRA D does not show an advantage when data is scarce: the test MAE differences (D minus full fine-tuning) are $+0.04$ at 10\,\%, $+0.17$ at 25\,\% (interval $+0.002$ to $+0.36$, borderline), $+0.13$ at 50\,\% and $+0.08$ at 100\,\%. Validation MAE was about equal or slightly favourable to D at 10\,\% (6.34 against 6.48), which the test set does not repeat. Early stopping was switched off for both methods here, so that each trains 30 epochs. \textbf{What this teaches.} First, less data means more error for both methods, and the loss is smooth: using half of the videos costs about 0.4 points and a tenth costs about 1.9 points. Second, LoRA does not protect against small data. One might expect that training few parameters overfits less, but LoRA D was never better than full fine-tuning on the test set (0.04 to 0.17 points behind). The amount of training data therefore matters far more than the adaptation method, and the benefit of LoRA lies in the small size of the stored model and not in data efficiency. The total training time of the two methods differs by less than 5\,\% in every setting.
+\input{tables/tab_reduced}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_reduced_data.pdf}
+\caption{Test MAE against the share of training videos used.}
+\label{fig:reduced}
+\end{figure}
+
+\subsection{Additional Metrics and Their Justification}
+Table~\ref{tab:extra} adds metrics beyond the required list; each answers a question that MAE does not.
+\begin{itemize}
+\item \textbf{Bootstrap 95\,\% intervals} (2,000 resamples over videos; Table~\ref{tab:main}) show how much a single test set can move a result. Their width of about 0.45 points is larger than most differences between models, which is why we do not rank models closer than that.
+\item \textbf{Paired bootstrap of differences} (Table~\ref{tab:paired}) removes the video-to-video variation shared by two models and is the proper test for ``comparable performance''.
+\item \textbf{Share within 5 points} is a clinically readable accuracy; 5 EF points is about the variation between manual measurements.
+\item \textbf{Bias and limits of agreement, calibration slope and Spearman correlation} describe systematic errors (over- or underestimation), regression to the mean, and rank agreement independent of the scale.
+\item \textbf{Detection of reduced EF} ($\text{EF}\le40\,\%$, 12.5\,\% of test videos) shows whether the prediction is useful for the decision clinicians make with it. Accuracy alone would be misleading because 87.5\,\% of videos are normal (the head-only model reaches an accuracy of 0.875 by never flagging a video), so we report precision, recall, F1 and the area under the ROC curve (Fig.~\ref{fig:roc}). Full fine-tuning reaches recall 0.72 at precision 0.85 (AUC 0.972) and LoRA D recall 0.66 at precision 0.86 (AUC 0.971). Counting EF below 50\,\% as abnormal gives AUCs of 0.946 for both, and a three-class split (reduced, mildly reduced, normal) gives accuracies of 0.868 and 0.858.
+\end{itemize}
+\input{tables/tab_extra}
+\input{tables/tab_paired}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/fig_roc.pdf}
+\caption{ROC curves for detecting reduced EF ($\le40\,\%$) on the test set.}
+\label{fig:roc}
+\end{figure}
+
+\subsection{Clip Count}
+\label{sec:clips}
+The number $K$ of clips averaged per video was chosen on the validation set before the test evaluation (Table~\ref{tab:clips}, Fig.~\ref{fig:clips}). With one clip, the MAE is 0.19 points worse than with two; beyond two there is no gain. The rule fixed in advance (the smallest $K$ whose next larger value lowers the mean validation MAE of full fine-tuning and D by less than 0.02) gives $K^{*}=2$, which we used for every test result.
+\input{tables/tab_clips}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_clips.pdf}
+\caption{Validation MAE against the number of clips averaged per video.}
+\label{fig:clips}
+\end{figure}
+
+\subsection{Training Curves and Numerical Stability}
+\label{sec:stability}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_training_curves.pdf}
+\caption{Validation MAE per epoch.}
+\label{fig:curves}
+\end{figure}
+Figure~\ref{fig:curves} shows that LoRA C and D follow the curve of full fine-tuning closely. Two fp16 events are worth recording. Uniform rank 32 at the learning rate $10^{-3}$ diverged (training loss NaN from epoch 2, validation NaN from epoch 4); rank 16 with the same settings was stable, and rank 32 at $5\times10^{-4}$ was stable too. The in-projection placement had one non-finite training-loss batch in epoch 21, skipped by the gradient scaler; validation stayed finite and its best epoch was 26.
+
+\section{Discussion}
+\textbf{What the results support.} LoRA with about 4\,\% of the trainable parameters reaches an MAE within about 0.1 points of full fine-tuning, with a statistically insignificant gap, and with a checkpoint 21 times smaller. After merging, inference is as fast as full fine-tuning. The head-only result shows that adaptation of the backbone is necessary. The placement study shows that the input and output projections, not the state-space side projections, carry most of the adaptation.
+
+\textbf{What they do not support.} Variant D, our innovation, is 0.03 points better than uniform ranks (C) on the validation set (4.30 against 4.32) and 0.02 better on the test set (4.54 against 4.56; paired interval $-0.14$ to $+0.11$). This is a tie. Without repeated seeds we cannot claim that importance-guided allocation helps, and on the test set D is not better than full fine-tuning at any data fraction. The value of D is that it is a principled, test-free way to spend a fixed budget and that it tells us which layers adapt most; its accuracy benefit remains unproven. Training time and GPU memory savings are small, as the project brief predicted, because gradients still pass through the frozen backbone.
+
+\textbf{Limitations and threats to validity.}
+\begin{itemize}
+\item All results are from one training seed. Differences below about 0.1 points are within seed noise, and the repeated-seed runs we planned were not carried out.
+\item Training times and training memory come from runs that shared one machine; inference was measured cleanly. A clean training benchmark remains to be done.
+\item The test MAE is about 0.2 to 0.3 points above validation for most fine-tuned models, as expected when the best epoch is chosen on validation; the ranking stayed mostly the same.
+\item Rank 32 uses another learning rate; the reduced-data runs switch off early stopping for both methods; the all-but-\texttt{dt} placement is 6\,\% under budget.
+\item The inputs are 112-pixel grey clips of 16 frames, whereas the best published results use 32 frames; a 32-frame run was not done.
+\item The model underestimates the extremes (slope below 1), and recall for reduced EF is 0.66 to 0.72, so it is not a replacement for expert measurement.
+\end{itemize}
+
+\textbf{Additional work beyond the project brief.} We added bootstrap intervals and paired tests; detection metrics, ROC and three-class analysis for reduced EF; the clip-count selection on validation; the merge-equivalence check and the unmerged-versus-merged timing comparison; a check that every saved checkpoint reloads to its recorded validation score; a record of the numerical-stability events; and an interactive dashboard in which any of the 1,277 test videos can be selected to see the prediction of all 21 models, their reduced-EF call, parameters, training time, GPU memory and inference time. The dashboard shows saved predictions; it does not run new videos.
+
+\section{Conclusion and Future Work}
+\textbf{Summary of findings.}
+\begin{itemize}
+\item Full fine-tuning reaches an MAE of 4.46 ($R^2=0.758$); head-only training reaches 8.21, so the backbone must be adapted.
+\item LoRA with about 4.4\,\% of the parameters gets within 0.1 points (4.54 to 4.56); the gap to full fine-tuning is not statistically significant.
+\item Rank: the error falls up to rank 8 and then stays flat.
+\item Placement: adapters on the input and output projections work; adapters on the state-space layers alone are clearly worse (4.96 and 5.71).
+\item Importance-guided ranks (D) tie a uniform rank (4.54 against 4.56); no significant gain was found.
+\item Training time and GPU memory fall by only 2.5\,\% and 1.1\,\%, because gradients still flow through the frozen backbone.
+\item After merging, inference is as fast as the full model (34.2 against 34.9\,ms per video) and the merge changes no prediction.
+\item The saved LoRA model is 21 times smaller (1.24\,MB against 26.56\,MB).
+\item Predictions correlate well with the truth (Pearson 0.87), with a small bias ($+0.5$) and 95\,\% of errors within about $\pm12$ points; extremes are pulled toward the average.
+\item With less training data both methods degrade together, and LoRA gives no advantage when data is scarce.
+\end{itemize}
+We adapted a pretrained VideoMamba-Tiny to EF prediction with LoRA applied to all six projection layers of the Mamba blocks. With 4.41\,\% of the trainable parameters, importance-guided LoRA reaches a test MAE of 4.54 against 4.46 for full fine-tuning (a gap that is not significant), keeps the inference time unchanged after merging, and shrinks the stored model from 26.56 to 1.24\,MB. Training time and GPU memory are reduced only slightly. Placement matters more than rank above 8: adapters on the input and output projections work, adapters on the state-space side projections alone do not.
+
+Next steps: (1) repeat the main models with several seeds to settle whether importance-guided ranks beat uniform ranks; (2) run a clean training-time and memory benchmark, one job at a time; (3) train with 32-frame clips; (4) test the same recipe on other state-space backbones and other echocardiography targets.
+
+\section*{Acknowledgment}
+Mentor: [Mentor's Full Name]. % TODO: fill in or remove.
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

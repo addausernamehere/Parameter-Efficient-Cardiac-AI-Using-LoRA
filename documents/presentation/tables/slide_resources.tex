@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrr}
+\toprule
+Model & min/epoch & Total (min) & Peak GPU (GB) & Infer. (ms) & Storage (MB) \\
+\midrule
+Head-only & 1.03 & 30.8 & 0.39 & 34.4 & 0.002 \\
+Full fine-tuning & 3.58 & 107.3 & 2.51 & 34.9 & 26.56 \\
+LoRA A & 3.55 & 106.4 & 2.48 & 34.4 & 1.15 \\
+LoRA B & 3.52 & 105.7 & 2.14 & 37.5 & 1.26 \\
+LoRA C & 3.43 & 103.0 & 2.48 & 34.9 & 1.24 \\
+\textbf{LoRA D} & \textbf{3.49} & \textbf{104.6} & \textbf{2.48} & \textbf{34.2} & \textbf{1.24} \\
+\bottomrule
+\end{tabular}

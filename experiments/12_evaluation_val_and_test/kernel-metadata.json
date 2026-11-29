@@ -1,0 +1,22 @@
+{
+  "id": "tamanna0110/echo-eval",
+  "title": "echo-eval",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "tamanna0110/mamba-wheels-t4",
+    "tamanna0110/echo-code",
+    "tamanna0110/echo-ckpts"
+  ],
+  "kernel_sources": [
+    "tamanna0110/echo112-frames"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,51 @@
+/usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:158: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd
+/usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:227: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @custom_bwd
+/usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:295: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd
+/usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:368: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @custom_bwd
+/usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:440: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd
+/usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/selective_scan_interface.py:520: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @custom_bwd
+/usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:508: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @custom_fwd
+/usr/local/lib/python3.13/dist-packages/mamba_ssm/ops/triton/layernorm.py:567: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @custom_bwd
+Use checkpoint: False
+Checkpoint number: 0
+[full_10pct] trainable 6,930,049 / 6,930,049 | 746 train videos | 46 steps/epoch
+/kaggle/working/src/train_lib.py:131: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step(); ls.append(loss.item())
+ep  1 | loss 0.1454 | val MAE 11.63 RMSE 13.43 R2 -0.191 | 0.4 min | peak 2.51 GB
+ep  2 | loss 0.0815 | val MAE 9.79 RMSE 14.36 R2 -0.362 | 0.3 min | peak 2.38 GB
+ep  3 | loss 0.0741 | val MAE 10.55 RMSE 15.18 R2 -0.521 | 0.3 min | peak 2.38 GB
+ep  4 | loss 0.0700 | val MAE 9.82 RMSE 11.87 R2 0.070 | 0.3 min | peak 2.38 GB
+ep  5 | loss 0.0662 | val MAE 8.13 RMSE 11.83 R2 0.075 | 0.3 min | peak 2.38 GB
+ep  6 | loss 0.0676 | val MAE 8.99 RMSE 11.27 R2 0.161 | 0.3 min | peak 2.38 GB
+ep  7 | loss 0.0632 | val MAE 8.37 RMSE 11.12 R2 0.183 | 0.3 min | peak 2.38 GB
+ep  8 | loss 0.0628 | val MAE 8.32 RMSE 10.68 R2 0.247 | 0.3 min | peak 2.38 GB
+ep  9 | loss 0.0581 | val MAE 8.71 RMSE 10.68 R2 0.246 | 0.3 min | peak 2.38 GB
+ep 10 | loss 0.0522 | val MAE 7.90 RMSE 10.27 R2 0.303 | 0.3 min | peak 2.38 GB
+ep 11 | loss 0.0514 | val MAE 8.50 RMSE 11.70 R2 0.096 | 0.3 min | peak 2.38 GB
+ep 12 | loss 0.0525 | val MAE 7.82 RMSE 11.32 R2 0.154 | 0.3 min | peak 2.38 GB
+ep 13 | loss 0.0451 | val MAE 6.90 RMSE 9.66 R2 0.384 | 0.3 min | peak 2.38 GB
+ep 14 | loss 0.0420 | val MAE 8.50 RMSE 11.28 R2 0.160 | 0.3 min | peak 2.38 GB
+ep 15 | loss 0.0405 | val MAE 6.85 RMSE 9.05 R2 0.459 | 0.3 min | peak 2.38 GB
+ep 16 | loss 0.0370 | val MAE 7.62 RMSE 9.54 R2 0.399 | 0.3 min | peak 2.38 GB
+ep 17 | loss 0.0399 | val MAE 6.77 RMSE 8.91 R2 0.475 | 0.3 min | peak 2.38 GB
+ep 18 | loss 0.0327 | val MAE 7.49 RMSE 9.51 R2 0.403 | 0.3 min | peak 2.38 GB
+ep 19 | loss 0.0346 | val MAE 6.52 RMSE 8.69 R2 0.502 | 0.3 min | peak 2.38 GB
+ep 20 | loss 0.0337 | val MAE 6.64 RMSE 8.87 R2 0.480 | 0.3 min | peak 2.38 GB
+ep 21 | loss 0.0320 | val MAE 6.61 RMSE 8.87 R2 0.480 | 0.3 min | peak 2.38 GB
+ep 22 | loss 0.0290 | val MAE 6.61 RMSE 8.88 R2 0.479 | 0.3 min | peak 2.38 GB
+ep 23 | loss 0.0291 | val MAE 6.55 RMSE 8.95 R2 0.471 | 0.3 min | peak 2.38 GB
+ep 24 | loss 0.0273 | val MAE 6.49 RMSE 8.66 R2 0.504 | 0.3 min | peak 2.38 GB
+ep 25 | loss 0.0271 | val MAE 6.54 RMSE 8.73 R2 0.497 | 0.3 min | peak 2.38 GB
+ep 26 | loss 0.0243 | val MAE 6.52 RMSE 8.70 R2 0.500 | 0.3 min | peak 2.38 GB
+ep 27 | loss 0.0230 | val MAE 6.48 RMSE 8.70 R2 0.500 | 0.3 min | peak 2.38 GB
+ep 28 | loss 0.0257 | val MAE 6.48 RMSE 8.68 R2 0.502 | 0.3 min | peak 2.38 GB
+ep 29 | loss 0.0253 | val MAE 6.48 RMSE 8.65 R2 0.506 | 0.3 min | peak 2.38 GB
+ep 30 | loss 0.0250 | val MAE 6.48 RMSE 8.64 R2 0.507 | 0.3 min | peak 2.38 GB

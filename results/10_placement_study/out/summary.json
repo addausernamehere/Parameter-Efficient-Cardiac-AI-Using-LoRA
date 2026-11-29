@@ -1,0 +1,30 @@
+{
+ "place_in_r13": {
+  "trainable": 299713,
+  "best_val_mae": 4.388513088226318,
+  "best_epoch": 26,
+  "epochs_run": 30,
+  "finished": true
+ },
+ "place_nodt_r5": {
+  "trainable": 287233,
+  "best_val_mae": 4.401466369628906,
+  "best_epoch": 26,
+  "epochs_run": 30,
+  "finished": true
+ },
+ "place_out_r22": {
+  "trainable": 304321,
+  "best_val_mae": 4.4341349601745605,
+  "best_epoch": 27,
+  "epochs_run": 30,
+  "finished": true
+ },
+ "place_x_r15": {
+  "trainable": 308353,
+  "best_val_mae": 5.667028903961182,
+  "best_epoch": 30,
+  "epochs_run": 30,
+  "finished": true
+ }
+}

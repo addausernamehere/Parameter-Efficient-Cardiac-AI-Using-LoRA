@@ -1,0 +1,121 @@
+[{"stream_name":"stdout","time":17.215475986,"data":"MODE val K_TEST 2\n"}
+,{"stream_name":"stdout","time":17.934408947,"data":"wheels: ['/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/causal_conv1d-1.0.0-cp313-cp313-linux_x86_64.whl', '/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/mamba_ssm-1.0.1-cp313-cp313-linux_x86_64.whl']\n"}
+,{"stream_name":"stdout","time":20.594689362,"data":"wheel install return code: 0 \n"}
+,{"stream_name":"stdout","time":23.729346788,"data":"einops/timm install return code: 0 \n"}
+,{"stream_name":"stdout","time":23.732390142,"data":"mamba_ssm __init__ patched out: True\n"}
+,{"stream_name":"stdout","time":23.996050251,"data":"vm_local.py -\u003e ['/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/vm_local.py']\n"}
+,{"stream_name":"stdout","time":24.275341916,"data":"videomamba_t16_k400_f16_res224.pth -\u003e ['/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/videomamba_t16_k400_f16_res224.pth']\n"}
+,{"stream_name":"stdout","time":24.752476338,"data":"echo_model.py -\u003e ['/kaggle/input/datasets/tamanna0110/echo-code/echo_model.py']\n"}
+,{"stream_name":"stdout","time":25.00996714,"data":"train_lib.py -\u003e ['/kaggle/input/datasets/tamanna0110/echo-code/train_lib.py']\n"}
+,{"stream_name":"stdout","time":25.287218151,"data":"lora.py -\u003e ['/kaggle/input/datasets/tamanna0110/echo-code/lora.py']\n"}
+,{"stream_name":"stdout","time":31.512241684,"data":"data: ['/kaggle/input/notebooks/tamanna0110/echo112-frames/echo112/index.csv']\n"}
+,{"stream_name":"stdout","time":31.709150383,"data":"frames.u8 -\u003e ['/kaggle/input/notebooks/tamanna0110/echo112-frames/echo112/frames.u8']\n"}
+,{"stream_name":"stdout","time":31.873636724,"data":"stats.json -\u003e ['/kaggle/input/notebooks/tamanna0110/echo112-frames/echo112/stats.json']\n"}
+,{"stream_name":"stdout","time":31.912133308,"data":"nvidia-smi:\n"}
+,{"stream_name":"stdout","time":31.912155185,"data":" GPU 0: Tesla T4 (UUID: GPU-b55ee49c-dc32-3539-92d5-9827b35a666c)\n"}
+,{"stream_name":"stdout","time":31.912160134,"data":"GPU 1: Tesla T4 (UUID: GPU-7c9539f1-5711-4fca-4ec0-569119fd33f0)\n"}
+,{"stream_name":"stdout","time":31.912174525,"data":"\n"}
+,{"stream_name":"stdout","time":46.039385252,"data":"index.csv columns: ['FileName', 'EF', 'ESV', 'EDV', 'FrameHeight', 'FrameWidth', 'FPS', 'NumberOfFrames', 'Split', 'start', 'n_kept', 'n_decoded'] | splits: {'TRAIN': 7465, 'VAL': 1288, 'TEST': 1277}\n"}
+,{"stream_name":"stdout","time":46.049404097,"data":"VAL: 1288 videos, first names ['0X100009310A3BD7FC', '0X10094BA0A028EAC3', '0X1013E8A4864781B']\n"}
+,{"stream_name":"stdout","time":46.164394796,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":46.164548572,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":168.244429674,"data":"[head_lr1e-4] VAL K=2: MAE 8.182 RMSE 11.831 R2 0.076 r 0.403 | recorded val 8.182\n"}
+,{"stream_name":"stdout","time":168.27354108,"data":"   (122s)\n"}
+,{"stream_name":"stdout","time":168.504701374,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":168.504761155,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":201.23719895,"data":"[full_lr1e-4] VAL K=1: MAE 4.385 RMSE 5.826 R2 0.776 r 0.883\n"}
+,{"stream_name":"stdout","time":231.799814743,"data":"[full_lr1e-4] VAL K=2: MAE 4.206 RMSE 5.643 R2 0.790 r 0.889 | recorded val 4.205\n"}
+,{"stream_name":"stdout","time":292.473900326,"data":"[full_lr1e-4] VAL K=4: MAE 4.206 RMSE 5.604 R2 0.793 r 0.891\n"}
+,{"stream_name":"stdout","time":413.235965003,"data":"[full_lr1e-4] VAL K=8: MAE 4.221 RMSE 5.618 R2 0.792 r 0.890\n"}
+,{"stream_name":"stdout","time":655.993988907,"data":"[full_lr1e-4] VAL K=16: MAE 4.219 RMSE 5.607 R2 0.792 r 0.891\n"}
+,{"stream_name":"stdout","time":656.034433745,"data":"   (488s)\n"}
+,{"stream_name":"stdout","time":656.108693805,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":656.108941022,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":686.963188772,"data":"[varA_proj_r8] VAL K=2: MAE 4.391 RMSE 5.930 R2 0.768 r 0.877 | recorded val 4.391\n"}
+,{"stream_name":"stdout","time":686.977257976,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":687.055926521,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":687.05597828,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":717.823039571,"data":"[varB_ssm_r8] VAL K=2: MAE 4.686 RMSE 6.404 R2 0.729 r 0.855 | recorded val 4.685\n"}
+,{"stream_name":"stdout","time":717.836268338,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":717.904978844,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":717.905103678,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":748.793667803,"data":"[varC_all_r4] VAL K=2: MAE 4.325 RMSE 5.770 R2 0.780 r 0.884 | recorded val 4.325\n"}
+,{"stream_name":"stdout","time":748.806016131,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":748.908417714,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":748.909182542,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":764.930203903,"data":"[varD_importance] VAL K=1: MAE 4.491 RMSE 5.961 R2 0.765 r 0.875\n"}
+,{"stream_name":"stdout","time":795.474925306,"data":"[varD_importance] VAL K=2: MAE 4.297 RMSE 5.707 R2 0.785 r 0.886 | recorded val 4.296\n"}
+,{"stream_name":"stdout","time":856.212824181,"data":"[varD_importance] VAL K=4: MAE 4.293 RMSE 5.683 R2 0.787 r 0.887\n"}
+,{"stream_name":"stdout","time":977.194186753,"data":"[varD_importance] VAL K=8: MAE 4.309 RMSE 5.698 R2 0.786 r 0.886\n"}
+,{"stream_name":"stdout","time":1219.010579951,"data":"[varD_importance] VAL K=16: MAE 4.313 RMSE 5.710 R2 0.785 r 0.886\n"}
+,{"stream_name":"stdout","time":1219.024539833,"data":"   (470s)\n"}
+,{"stream_name":"stdout","time":1219.114459492,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1219.114788012,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1250.24381697,"data":"[rank_r1] VAL K=2: MAE 4.478 RMSE 6.044 R2 0.759 r 0.872 | recorded val 4.477\n"}
+,{"stream_name":"stdout","time":1250.27112379,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":1250.344807718,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1250.344929814,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1281.507842737,"data":"[rank_r2] VAL K=2: MAE 4.464 RMSE 6.018 R2 0.761 r 0.873 | recorded val 4.464\n"}
+,{"stream_name":"stdout","time":1281.520651345,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":1281.592666847,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1281.592774974,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1312.820081017,"data":"[rank_r8] VAL K=2: MAE 4.249 RMSE 5.701 R2 0.785 r 0.887 | recorded val 4.249\n"}
+,{"stream_name":"stdout","time":1312.832858899,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":1312.908333448,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1312.908424855,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1344.258408284,"data":"[rank_r16] VAL K=2: MAE 4.256 RMSE 5.667 R2 0.788 r 0.888 | recorded val 4.256\n"}
+,{"stream_name":"stdout","time":1344.273312539,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":1344.347631839,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1344.347708743,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1375.56099276,"data":"[rank_r32_lr5e-4] VAL K=2: MAE 4.247 RMSE 5.747 R2 0.782 r 0.885 | recorded val 4.247\n"}
+,{"stream_name":"stdout","time":1375.577499697,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":1375.673676044,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1375.673713908,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1406.569600209,"data":"[place_in_r13] VAL K=2: MAE 4.388 RMSE 5.865 R2 0.773 r 0.880 | recorded val 4.389\n"}
+,{"stream_name":"stdout","time":1406.586333025,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":1406.667892724,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1406.667977245,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1437.606330035,"data":"[place_out_r22] VAL K=2: MAE 4.434 RMSE 5.969 R2 0.765 r 0.875 | recorded val 4.434\n"}
+,{"stream_name":"stdout","time":1437.622998957,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":1437.69348012,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1437.693618753,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1468.842413091,"data":"[place_x_r15] VAL K=2: MAE 5.666 RMSE 7.743 R2 0.604 r 0.779 | recorded val 5.667\n"}
+,{"stream_name":"stdout","time":1468.857838907,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":1468.934507294,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1468.934542496,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1500.06734082,"data":"[place_nodt_r5] VAL K=2: MAE 4.401 RMSE 5.856 R2 0.773 r 0.880 | recorded val 4.401\n"}
+,{"stream_name":"stdout","time":1500.083780155,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":1500.163598666,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1500.16366109,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1532.318615932,"data":"[full_10pct] VAL K=2: MAE 6.478 RMSE 8.651 R2 0.506 r 0.714 | recorded val 6.478\n"}
+,{"stream_name":"stdout","time":1532.358866305,"data":"   (32s)\n"}
+,{"stream_name":"stdout","time":1532.425518255,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1532.425645149,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1564.236049636,"data":"[full_25pct] VAL K=2: MAE 5.188 RMSE 7.089 R2 0.668 r 0.819 | recorded val 5.188\n"}
+,{"stream_name":"stdout","time":1564.268959425,"data":"   (32s)\n"}
+,{"stream_name":"stdout","time":1564.343926607,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1564.344008477,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1596.189617606,"data":"[full_50pct] VAL K=2: MAE 4.553 RMSE 6.087 R2 0.755 r 0.870 | recorded val 4.553\n"}
+,{"stream_name":"stdout","time":1596.223188908,"data":"   (32s)\n"}
+,{"stream_name":"stdout","time":1596.300864387,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1596.300998068,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1627.502686697,"data":"[D_10pct] VAL K=2: MAE 6.338 RMSE 8.673 R2 0.503 r 0.715 | recorded val 6.338\n"}
+,{"stream_name":"stdout","time":1627.515939989,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":1627.593054079,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1627.593077633,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1658.787193543,"data":"[D_25pct] VAL K=2: MAE 5.262 RMSE 7.133 R2 0.664 r 0.816 | recorded val 5.262\n"}
+,{"stream_name":"stdout","time":1658.800954998,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":1658.870447048,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":1658.870473769,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":1690.056788164,"data":"[D_50pct] VAL K=2: MAE 4.649 RMSE 6.304 R2 0.738 r 0.860 | recorded val 4.649\n"}
+,{"stream_name":"stdout","time":1690.070508192,"data":"   (31s)\n"}
+,{"stream_name":"stdout","time":1690.07108509,"data":"mean MAE by K: {1: 4.437941246151183, 2: 4.251067859045467, 4: 4.249421823098793, 8: 4.264724802526628, 16: 4.265948889418418} -\u003e K* = 2\n"}
+,{"stream_name":"stdout","time":1690.071256683,"data":"reproduction mismatches (\u003e0.05): none\n"}
+,{"stream_name":"stdout","time":1690.071358572,"data":"FAILED: none\n"}
+,{"stream_name":"stderr","time":1702.924933216,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1702.924987964,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1703.36371863,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1703.363755575,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1704.332351415,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1705.76651646,"data":"[NbConvertApp] Writing 331196 bytes to __results__.html\n"}
+]

@@ -1,0 +1,47 @@
+# ---- Python / editors
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# ---- Claude Code working files (tooling, not part of the project)
+.claude/
+CLAUDE.md
+docs/chat_history.md
+
+# ---- secrets
+.env
+kaggle.json
+
+# ---- LaTeX build output (only inside documents/, so training logs elsewhere stay tracked)
+documents/**/*.aux
+documents/**/*.log
+documents/**/*.out
+documents/**/*.nav
+documents/**/*.snm
+documents/**/*.toc
+documents/**/*.synctex.gz
+documents/**/*.bbl
+documents/**/*.blg
+
+# temporary helper files
+_TEMP*
+
+# ---- Model files: only the curated copies under models/ are tracked.
+# Everything else (training-run copies, resume files, duplicated backbones) is ignored.
+*.pt
+*.pth
+!models/checkpoints/*.pt
+!models/pretrained/*.pth
+
+# ---- Duplicated or generated run folders under results/ (model weights live only in models/)
+results/**/src/
+results/**/ckpt/
+_local_unused/
+
+# ---- Raw frames (11 GB file lives in a Kaggle dataset, not in git); index.csv and stats.json ARE tracked
+*.u8
+
+# outdated mid-project progress note (superseded by the final report)
+docs/

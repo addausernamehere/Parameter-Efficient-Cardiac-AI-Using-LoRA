@@ -1,0 +1,89 @@
+[{"stream_name":"stdout","time":10.596246615,"data":"MODE bench\n"}
+,{"stream_name":"stdout","time":11.133472836,"data":"wheels: ['/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/causal_conv1d-1.0.0-cp313-cp313-linux_x86_64.whl', '/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/mamba_ssm-1.0.1-cp313-cp313-linux_x86_64.whl']\n"}
+,{"stream_name":"stdout","time":13.456046356,"data":"wheel install return code: 0 \n"}
+,{"stream_name":"stdout","time":15.925245112,"data":"einops/timm install return code: 0 \n"}
+,{"stream_name":"stdout","time":15.928273985,"data":"mamba_ssm __init__ patched out: True\n"}
+,{"stream_name":"stdout","time":16.086576987,"data":"vm_local.py -\u003e ['/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/vm_local.py']\n"}
+,{"stream_name":"stdout","time":16.339896341,"data":"videomamba_t16_k400_f16_res224.pth -\u003e ['/kaggle/input/datasets/tamanna0110/mamba-wheels-t4/videomamba_t16_k400_f16_res224.pth']\n"}
+,{"stream_name":"stdout","time":16.918660592,"data":"echo_model.py -\u003e ['/kaggle/input/datasets/tamanna0110/echo-code/echo_model.py']\n"}
+,{"stream_name":"stdout","time":17.195143338,"data":"train_lib.py -\u003e ['/kaggle/input/datasets/tamanna0110/echo-code/train_lib.py']\n"}
+,{"stream_name":"stdout","time":17.587838501,"data":"lora.py -\u003e ['/kaggle/input/datasets/tamanna0110/echo-code/lora.py']\n"}
+,{"stream_name":"stdout","time":24.043482562,"data":"data: ['/kaggle/input/notebooks/tamanna0110/echo112-frames/echo112/index.csv']\n"}
+,{"stream_name":"stdout","time":24.24495602,"data":"frames.u8 -\u003e ['/kaggle/input/notebooks/tamanna0110/echo112-frames/echo112/frames.u8']\n"}
+,{"stream_name":"stdout","time":24.397733524,"data":"stats.json -\u003e ['/kaggle/input/notebooks/tamanna0110/echo112-frames/echo112/stats.json']\n"}
+,{"stream_name":"stdout","time":24.435501223,"data":"nvidia-smi:\n"}
+,{"stream_name":"stdout","time":24.435528222,"data":" GPU 0: Tesla T4 (UUID: GPU-cc379fc7-0d67-3ec0-9314-108317c11a74)\n"}
+,{"stream_name":"stdout","time":24.435535634,"data":"GPU 1: Tesla T4 (UUID: GPU-c12f1f9e-45c1-7ae2-84d2-fbeaab686053)\n"}
+,{"stream_name":"stdout","time":24.435542359,"data":"\n"}
+,{"stream_name":"stdout","time":51.24487927,"data":"clips loaded: 100 (2, 1, 16, 112, 112) | GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":51.355270836,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":51.355303505,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":66.359449102,"data":"[head_lr1e-4] head: 34.4 ms/video (median), peak 454 MB, ckpt 0.00 MB\n"}
+,{"stream_name":"stdout","time":66.433205433,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":66.433234877,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":70.987701318,"data":"[full_lr1e-4] full: 34.9 ms/video (median), peak 221 MB, ckpt 26.56 MB\n"}
+,{"stream_name":"stdout","time":71.046972525,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":71.047506249,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":79.102754898,"data":"[varA_proj_r8] lora: 34.4 ms/video (median), peak 210 MB, unmerged 40.6 ms, merge diff max 0.0000, ckpt 1.15 MB\n"}
+,{"stream_name":"stdout","time":79.206190424,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":79.206224252,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":88.09646632,"data":"[varB_ssm_r8] lora: 37.5 ms/video (median), peak 210 MB, unmerged 45.8 ms, merge diff max 0.0000, ckpt 1.26 MB\n"}
+,{"stream_name":"stdout","time":88.174123057,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":88.174216987,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":97.447998249,"data":"[varC_all_r4] lora: 34.9 ms/video (median), peak 210 MB, unmerged 52.3 ms, merge diff max 0.0000, ckpt 1.24 MB\n"}
+,{"stream_name":"stdout","time":97.529151223,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":97.529203431,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":106.683897537,"data":"[varD_importance] lora: 34.2 ms/video (median), peak 210 MB, unmerged 50.8 ms, merge diff max 0.0000, ckpt 1.24 MB\n"}
+,{"stream_name":"stdout","time":106.752519354,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":106.752734979,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":116.409899994,"data":"[rank_r1] lora: 37.3 ms/video (median), peak 210 MB, unmerged 51.9 ms, merge diff max 0.0000, ckpt 0.37 MB\n"}
+,{"stream_name":"stdout","time":116.480005709,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":116.480091851,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":125.70791207,"data":"[rank_r2] lora: 34.8 ms/video (median), peak 210 MB, unmerged 51.9 ms, merge diff max 0.0000, ckpt 0.66 MB\n"}
+,{"stream_name":"stdout","time":125.780145692,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":125.780260142,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":135.129348796,"data":"[rank_r8] lora: 34.7 ms/video (median), peak 210 MB, unmerged 52.1 ms, merge diff max 0.0000, ckpt 2.41 MB\n"}
+,{"stream_name":"stdout","time":135.198959051,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":135.199019748,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":144.396524441,"data":"[rank_r16] lora: 34.5 ms/video (median), peak 210 MB, unmerged 51.0 ms, merge diff max 0.0000, ckpt 4.45 MB\n"}
+,{"stream_name":"stdout","time":144.50085103,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":144.500926045,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":153.944019445,"data":"[rank_r32_lr5e-4] lora: 34.5 ms/video (median), peak 210 MB, unmerged 53.0 ms, merge diff max 0.0000, ckpt 7.96 MB\n"}
+,{"stream_name":"stdout","time":154.026501061,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":154.026538777,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":161.71546167,"data":"[place_in_r13] lora: 34.4 ms/video (median), peak 210 MB, unmerged 37.4 ms, merge diff max 0.0000, ckpt 1.16 MB\n"}
+,{"stream_name":"stdout","time":161.789542178,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":161.78969119,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":169.475594543,"data":"[place_out_r22] lora: 34.4 ms/video (median), peak 210 MB, unmerged 37.9 ms, merge diff max 0.0000, ckpt 1.17 MB\n"}
+,{"stream_name":"stdout","time":169.545270884,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":169.545309052,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":177.741069035,"data":"[place_x_r15] lora: 35.7 ms/video (median), peak 210 MB, unmerged 40.3 ms, merge diff max 0.0000, ckpt 1.20 MB\n"}
+,{"stream_name":"stdout","time":177.834313964,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":177.834448055,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":187.197933937,"data":"[place_nodt_r5] lora: 37.2 ms/video (median), peak 210 MB, unmerged 50.9 ms, merge diff max 0.0000, ckpt 1.15 MB\n"}
+,{"stream_name":"stdout","time":187.270614572,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":187.270760385,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":191.737326318,"data":"[full_10pct] full: 34.7 ms/video (median), peak 221 MB, ckpt 26.56 MB\n"}
+,{"stream_name":"stdout","time":191.82406466,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":191.824120591,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":196.007880756,"data":"[full_25pct] full: 34.1 ms/video (median), peak 221 MB, ckpt 26.56 MB\n"}
+,{"stream_name":"stdout","time":196.070395111,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":196.070674419,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":200.485029175,"data":"[full_50pct] full: 35.5 ms/video (median), peak 221 MB, ckpt 26.56 MB\n"}
+,{"stream_name":"stdout","time":200.54387143,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":200.543899886,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":210.104785813,"data":"[D_10pct] lora: 36.1 ms/video (median), peak 210 MB, unmerged 53.4 ms, merge diff max 0.0000, ckpt 1.24 MB\n"}
+,{"stream_name":"stdout","time":210.174089292,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":210.174118076,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":219.468796576,"data":"[D_25pct] lora: 35.4 ms/video (median), peak 210 MB, unmerged 52.0 ms, merge diff max 0.0000, ckpt 1.24 MB\n"}
+,{"stream_name":"stdout","time":219.532898041,"data":"Use checkpoint: False\n"}
+,{"stream_name":"stdout","time":219.533048353,"data":"Checkpoint number: 0\n"}
+,{"stream_name":"stdout","time":229.054502927,"data":"[D_50pct] lora: 35.5 ms/video (median), peak 210 MB, unmerged 53.8 ms, merge diff max 0.0000, ckpt 1.24 MB\n"}
+,{"stream_name":"stdout","time":229.059614692,"data":"FAILED: none\n"}
+,{"stream_name":"stderr","time":237.040623381,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":237.040678254,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":237.31609539,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":237.31612255,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":238.108767341,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":239.201946034,"data":"[NbConvertApp] Writing 325556 bytes to __results__.html\n"}
+]

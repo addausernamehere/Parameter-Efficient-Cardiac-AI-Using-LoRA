@@ -1,0 +1,13 @@
+{
+ "mae": 4.542940948563996,
+ "rmse": 6.126312794422316,
+ "r2": 0.7488890643364601,
+ "pearson": 0.8664927861603929,
+ "n": 1277,
+ "K": 2,
+ "split": "TEST",
+ "name": "varD_importance",
+ "trainable": 305673,
+ "recorded_best_val_mae": 4.2962565422058105,
+ "mode": "lora"
+}

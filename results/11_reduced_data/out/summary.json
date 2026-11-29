@@ -1,0 +1,44 @@
+{
+ "D_10pct": {
+  "trainable": 305673,
+  "best_val_mae": 6.338405609130859,
+  "best_epoch": 28,
+  "epochs_run": 30,
+  "finished": true
+ },
+ "D_25pct": {
+  "trainable": 305673,
+  "best_val_mae": 5.262154579162598,
+  "best_epoch": 28,
+  "epochs_run": 30,
+  "finished": true
+ },
+ "D_50pct": {
+  "trainable": 305673,
+  "best_val_mae": 4.6487531661987305,
+  "best_epoch": 22,
+  "epochs_run": 30,
+  "finished": true
+ },
+ "full_10pct": {
+  "trainable": 6930049,
+  "best_val_mae": 6.477596759796143,
+  "best_epoch": 29,
+  "epochs_run": 30,
+  "finished": true
+ },
+ "full_25pct": {
+  "trainable": 6930049,
+  "best_val_mae": 5.188161849975586,
+  "best_epoch": 30,
+  "epochs_run": 30,
+  "finished": true
+ },
+ "full_50pct": {
+  "trainable": 6930049,
+  "best_val_mae": 4.552630424499512,
+  "best_epoch": 24,
+  "epochs_run": 30,
+  "finished": true
+ }
+}

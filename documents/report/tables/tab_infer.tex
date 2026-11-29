@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Inference per video (2 clips, Tesla T4, fp16, median of 90 timed videos). Adapters kept separate versus merged into the weights; the largest difference between merged and unmerged predictions was 0.0000 EF points for every model.}
+\label{tab:infer}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Adapted layers & Separate (ms) & Merged (ms) & Peak (MB) \\
+\midrule
+Full fine-tuning & 0 & -- & 34.9 & 221 \\
+A: in + out & 48 & 40.6 & 34.4 & 210 \\
+B: SSM only & 96 & 45.8 & 37.5 & 210 \\
+C: all six, r4 & 144 & 52.3 & 34.9 & 210 \\
+D: all six, importance & 144 & 50.8 & 34.2 & 210 \\
+\texttt{in\_proj} only & 24 & 37.4 & 34.4 & 210 \\
+\texttt{out\_proj} only & 24 & 37.9 & 34.4 & 210 \\
+\texttt{x\_proj}+\texttt{x\_proj\_b} & 48 & 40.3 & 35.7 & 210 \\
+all but \texttt{dt} & 96 & 50.9 & 37.2 & 210 \\
+\bottomrule
+\end{tabular}
+\end{table}
